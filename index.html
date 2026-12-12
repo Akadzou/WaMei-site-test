@@ -57,11 +57,59 @@
       <div class="group">
         <label for="pickupZone">Zone de récupération *</label>
         <select id="pickupZone">
-          <option value="grand_marche" selected>Grand Marché / Centre-ville / Plateau (Base)</option>
-          <option value="zone_1500">Autre quartier proche (Mvou-Mvou, Loandjili, Tié-Tié...)</option>
-          <option value="zone_2000">Quartier intermédiaire (Tchimbamba, Siafoumou, Mpita...)</option>
-          <option value="zone_2500_plus">Zone éloignée (Ngoyo, Mongopoukou, Mpaka...)</option>
+          <option value="0" data-label="Grand Marché" selected>Grand Marché (Base)</option>
+          <option value="0" data-label="Centre-ville">Centre-ville</option>
+          <option value="0" data-label="Marché Plateau">Marché Plateau</option>
+          <option value="500" data-label="Mvou-Mvou">Mvou-Mvou</option>
+          <option value="500" data-label="Loandjili">Loandjili</option>
+          <option value="500" data-label="Loandjili Faubourg">Loandjili Faubourg</option>
+          <option value="500" data-label="Avenue de la Révolution">Avenue de la Révolution</option>
+          <option value="500" data-label="Tié-Tié">Tié-Tié</option>
+          <option value="500" data-label="Makayabou">Makayabou</option>
+          <option value="500" data-label="Songolo">Songolo</option>
+          <option value="500" data-label="Matendé">Matendé</option>
+          <option value="500" data-label="Roy">Roy</option>
+          <option value="500" data-label="OCH">OCH</option>
+          <option value="500" data-label="Kam 4">Kam 4</option>
+          <option value="500" data-label="La Base">La Base</option>
+          <option value="500" data-label="Base industrielle">Base industrielle</option>
+          <option value="500" data-label="Warf">Warf</option>
+          <option value="500" data-label="Mbota Rock">Mbota Rock</option>
+          <option value="500" data-label="Socoprise">Socoprise</option>
+          <option value="500" data-label="Mawata">Mawata</option>
+          <option value="500" data-label="Fouks">Fouks</option>
+          <option value="pivot_pickup_mpita" data-label="Mpita">Mpita (avec précision)</option>
+          <option value="pivot_pickup_siafoumou" data-label="Siafoumou">Siafoumou (avant / après Le Lac)</option>
+          <option value="pivot_pickup_tchimbamba" data-label="Tchimbamba / Ngoyo">Tchimbamba / Ngoyo (avant / après Deux Poteaux)</option>
+          <option value="1000" data-label="Raffinerie">Raffinerie</option>
+          <option value="1000" data-label="Fond Tié-Tié">Fond Tié-Tié</option>
+          <option value="1000" data-label="Voungou">Voungou</option>
+          <option value="1000" data-label="Tchiali">Tchiali</option>
+          <option value="1000" data-label="Nkouinkou">Nkouinkou</option>
+          <option value="1000" data-label="Mont Kamba">Mont Kamba</option>
+          <option value="1000" data-label="Mpaka">Mpaka</option>
+          <option value="1000" data-label="Tchystère">Tchystère</option>
         </select>
+
+        <div id="pivot_pickup_siafoumou" class="pivots">
+          <strong>Précision récupération Siafoumou :</strong>
+          <label class="radio-item"><input type="radio" name="pickupSiafoumouOpt" value="1000" data-text="Avant ou jusqu'à l'arrêt Le Lac" checked /> Avant ou jusqu'à l'arrêt Le Lac (+1 000 XAF)</label>
+          <label class="radio-item"><input type="radio" name="pickupSiafoumouOpt" value="1000" data-text="Après Le Lac / Mongopoukou jusqu'à la Commune" /> Après Le Lac / Mongopoukou jusqu'à la Commune (+1 000 XAF)</label>
+          <label class="radio-item"><input type="radio" name="pickupSiafoumouOpt" value="1500" data-text="Au-delà de la Commune vers Panneau 50" /> Au-delà de la Commune vers Panneau 50 (+1 500 XAF)</label>
+        </div>
+
+        <div id="pivot_pickup_tchimbamba" class="pivots">
+          <strong>Précision récupération Tchimbamba / Ngoyo :</strong>
+          <label class="radio-item"><input type="radio" name="pickupTchimbambaOpt" value="500" data-text="Tchimbamba avant Deux Poteaux" checked /> Tchimbamba avant Deux Poteaux (+500 XAF)</label>
+          <label class="radio-item"><input type="radio" name="pickupTchimbambaOpt" value="1000" data-text="Après Deux Poteaux jusqu'à Mayinga" /> Après Deux Poteaux jusqu'à Mayinga (+1 000 XAF)</label>
+          <label class="radio-item"><input type="radio" name="pickupTchimbambaOpt" value="1000" data-text="Au-delà de Mayinga" /> Au-delà de Mayinga (+1 000 XAF)</label>
+        </div>
+
+        <div id="pivot_pickup_mpita" class="pivots">
+          <strong>Précision récupération Mpita :</strong>
+          <label class="radio-item"><input type="radio" name="pickupMpitaOpt" value="500" data-text="Mpita classique" checked /> Mpita classique (+500 XAF)</label>
+          <label class="radio-item"><input type="radio" name="pickupMpitaOpt" value="1000" data-text="Mpita vers Alexis Ndinga" /> Mpita vers Alexis Ndinga (+1 000 XAF)</label>
+        </div>
       </div>
 
       <div class="group">
@@ -77,7 +125,7 @@
           <option value="1500" data-label="Loandjili Faubourg">Loandjili Faubourg</option>
           <option value="1500" data-label="Centre-ville">Centre-ville</option>
           <option value="1500" data-label="Avenue de la Révolution">Avenue de la Révolution</option>
-          <option value="1500" data-label="Tié-Tié">Tié-Tié</option>
+          <option value="1500" data-label="Tié-Tié" selected>Tié-Tié</option>
           <option value="1500" data-label="Makayabou">Makayabou</option>
           <option value="1500" data-label="Songolo">Songolo</option>
           <option value="1500" data-label="Matendé">Matendé</option>
@@ -94,7 +142,7 @@
           <option value="1500" data-label="Marché Plateau">Marché Plateau</option>
           <option value="pivot_mpita" data-label="Mpita">Mpita (avec précision)</option>
           <option value="pivot_siafoumou" data-label="Siafoumou">Siafoumou (avant / après Le Lac)</option>
-          <option value="pivot_tchimbamba" data-label="Tchimbamba / Ngoyo">Tchimbamba / Ngoyo (avant / après repère)</option>
+          <option value="pivot_tchimbamba" data-label="Tchimbamba / Ngoyo">Tchimbamba / Ngoyo (avant / après Deux Poteaux)</option>
           <option value="2000" data-label="Raffinerie">Raffinerie</option>
           <option value="2000" data-label="Fond Tié-Tié">Fond Tié-Tié</option>
           <option value="2000" data-label="Voungou">Voungou</option>
@@ -114,8 +162,8 @@
 
         <div id="pivot_tchimbamba" class="pivots">
           <strong>Précision Tchimbamba / Ngoyo :</strong>
-          <label class="radio-item"><input type="radio" name="tchimbambaOpt" value="1500" data-text="Avant Deux Poteaux / Colonel (jusqu'à Gaïa)" checked /> Avant Deux Poteaux / Colonel jusqu'à Gaïa (1 500 XAF)</label>
-          <label class="radio-item"><input type="radio" name="tchimbambaOpt" value="2000" data-text="À partir de Deux Poteaux / après Colonel vers Ngoyo (Cowbel, Mayinga, E2C)" /> À partir de Deux Poteaux / après Colonel vers Ngoyo (2 000 XAF)</label>
+          <label class="radio-item"><input type="radio" name="tchimbambaOpt" value="1500" data-text="Tchimbamba avant Deux Poteaux" checked /> Tchimbamba avant Deux Poteaux (1 500 XAF)</label>
+          <label class="radio-item"><input type="radio" name="tchimbambaOpt" value="2000" data-text="Après Deux Poteaux jusqu'à Mayinga" /> Après Deux Poteaux jusqu'à Mayinga (2 000 XAF)</label>
           <label class="radio-item"><input type="radio" name="tchimbambaOpt" value="2500" data-text="Au-delà de Mayinga" /> Au-delà de Mayinga (2 500 XAF)</label>
         </div>
 
@@ -147,7 +195,7 @@
   </div>
 
   <script>
-    const WHATSAPP_NUMBER = "242068373727"; // À remplacer par le numéro WhatsApp WaMei
+    const WHATSAPP_NUMBER = "242068373727";
     const pickupZoneEl = document.getElementById("pickupZone");
     const dropoffZoneEl = document.getElementById("dropoffZone");
     const nightRateEl = document.getElementById("nightRate");
@@ -163,10 +211,33 @@
     }
 
     function updatePivotsVisibility() {
-      const val = dropoffZoneEl.value;
-      document.getElementById("pivot_siafoumou").classList.toggle("active", val === "pivot_siafoumou");
-      document.getElementById("pivot_tchimbamba").classList.toggle("active", val === "pivot_tchimbamba");
-      document.getElementById("pivot_mpita").classList.toggle("active", val === "pivot_mpita");
+      const dVal = dropoffZoneEl.value;
+      document.getElementById("pivot_siafoumou").classList.toggle("active", dVal === "pivot_siafoumou");
+      document.getElementById("pivot_tchimbamba").classList.toggle("active", dVal === "pivot_tchimbamba");
+      document.getElementById("pivot_mpita").classList.toggle("active", dVal === "pivot_mpita");
+
+      const pVal = pickupZoneEl.value;
+      document.getElementById("pivot_pickup_siafoumou").classList.toggle("active", pVal === "pivot_pickup_siafoumou");
+      document.getElementById("pivot_pickup_tchimbamba").classList.toggle("active", pVal === "pivot_pickup_tchimbamba");
+      document.getElementById("pivot_pickup_mpita").classList.toggle("active", pVal === "pivot_pickup_mpita");
+    }
+
+    function getPickupInfo() {
+      const opt = pickupZoneEl.options[pickupZoneEl.selectedIndex];
+      const baseName = opt.dataset.label;
+      if (pickupZoneEl.value === "pivot_pickup_siafoumou") {
+        const checked = document.querySelector('input[name="pickupSiafoumouOpt"]:checked');
+        return { fee: Number(checked.value), label: `${baseName} (${checked.dataset.text})` };
+      }
+      if (pickupZoneEl.value === "pivot_pickup_tchimbamba") {
+        const checked = document.querySelector('input[name="pickupTchimbambaOpt"]:checked');
+        return { fee: Number(checked.value), label: `${baseName} (${checked.dataset.text})` };
+      }
+      if (pickupZoneEl.value === "pivot_pickup_mpita") {
+        const checked = document.querySelector('input[name="pickupMpitaOpt"]:checked');
+        return { fee: Number(checked.value), label: `${baseName} (${checked.dataset.text})` };
+      }
+      return { fee: Number(pickupZoneEl.value), label: baseName };
     }
 
     function getDeliveryInfo() {
@@ -187,45 +258,37 @@
       return { price: Number(dropoffZoneEl.value), label: baseName };
     }
 
-    function getPickupFee() {
-      if (pickupZoneEl.value === "grand_marche") return 0;
-      if (pickupZoneEl.value === "zone_1500") return 500;
-      if (pickupZoneEl.value === "zone_2000") return 1000;
-      return 1000;
-    }
-
     function calculate() {
       updatePivotsVisibility();
+      const pickup = getPickupInfo();
       const delivery = getDeliveryInfo();
-      const pickupFee = getPickupFee();
       const nightFee = nightRateEl.checked ? 500 : 0;
-      const total = delivery.price + pickupFee + nightFee;
+      const total = delivery.price + pickup.fee + nightFee;
 
       totalPriceEl.textContent = `${total.toLocaleString("fr-FR")} XAF`;
       breakdownEl.textContent =
         `Livraison : ${delivery.price.toLocaleString("fr-FR")} XAF · ` +
-        `Récupération : ${pickupFee.toLocaleString("fr-FR")} XAF` +
+        `Récupération : ${pickup.fee.toLocaleString("fr-FR")} XAF` +
         (nightFee ? ` · Nuit (+18h30) : ${nightFee.toLocaleString("fr-FR")} XAF` : "");
 
-      return { delivery, pickupFee, nightFee, total };
+      return { pickup, delivery, nightFee, total };
     }
 
     document.getElementById("orderForm").addEventListener("submit", function (e) {
       e.preventDefault();
-      const { delivery, pickupFee, nightFee, total } = calculate();
+      const { pickup, delivery, nightFee, total } = calculate();
       const name = document.getElementById("clientName").value.trim();
       const phone = document.getElementById("clientPhone").value.trim();
-      const pickupText = pickupZoneEl.options[pickupZoneEl.selectedIndex].text;
       const pickupLandmark = document.getElementById("pickupLandmark").value.trim();
       const dropoffLandmark = document.getElementById("dropoffLandmark").value.trim();
 
       const msg =
         `*NOUVELLE COMMANDE WAMEI*\n` +
         `• *Client :* ${name} (${phone})\n` +
-        `• *Récupération :* ${pickupText} — Repère : ${pickupLandmark}\n` +
+        `• *Récupération :* ${pickup.label} — Repère : ${pickupLandmark}\n` +
         `• *Livraison :* ${delivery.label} — Repère : ${dropoffLandmark}\n` +
         `• *Tarif estimé :* ${total.toLocaleString("fr-FR")} XAF` +
-        (nightFee ? ` (inclut majoration nuit +${nightFee} XAF)` : ` (frais récup. : ${pickupFee} XAF)`);
+        (nightFee ? ` (inclut majoration nuit +${nightFee} XAF)` : ` (frais récup. : ${pickup.fee} XAF)`);
 
       const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
       window.open(url, "_blank", "noopener,noreferrer");
