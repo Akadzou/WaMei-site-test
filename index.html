@@ -3,200 +3,315 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WaMei — Commander un livreur à Pointe-Noire</title>
+  <title>WAMEI — Commander un livreur à Pointe-Noire</title>
   <style>
     :root {
-      --bg: #f6f7f9;
+      --bg: #f1f4f2;
       --card: #ffffff;
-      --ink: #14181f;
-      --muted: #5c6573;
-      --accent: #ea580c;
-      --accent-dark: #c2410c;
-      --border: #dfe3ea;
+      --soft: #f8faf9;
+      --ink: #111315;
+      --muted: #4b5563;
+      --green: #166534;
+      --green-dark: #14532d;
+      --green-soft: #f0fdf4;
+      --green-border: #86efac;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --red-border: #fca5a5;
+      --border: #d1d5db;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--ink); padding: 20px; }
-    .container { max-width: 640px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
-    h1 { margin: 0 0 6px; font-size: 1.5rem; }
-    p.sub { margin: 0 0 20px; color: var(--muted); font-size: 0.95rem; }
-    .group { margin-bottom: 16px; }
-    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; }
-    input, select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem; background: #fff; }
+    .container {
+      max-width: 650px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(17, 19, 21, 0.08);
+    }
+    .hero {
+      background: #111315;
+      color: #ffffff;
+      padding: 22px 24px;
+      border-bottom: 4px solid var(--green);
+    }
+    .badge {
+      display: inline-block;
+      background: var(--red);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.55rem; color: #ffffff; }
+    p.sub { margin: 0; color: #d1d5db; font-size: 0.94rem; }
+    .form-body { padding: 22px 24px 26px; background: var(--card); }
+    .step-box {
+      background: var(--soft);
+      border: 1px solid #e5e7eb;
+      border-left: 4px solid var(--green);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .step-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 10px;
+      letter-spacing: 0.03em;
+    }
+    .group { margin-bottom: 14px; }
+    .group:last-child { margin-bottom: 0; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; color: var(--ink); }
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.95rem;
+      background: #ffffff;
+      color: var(--ink);
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.15);
+    }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
-    .pivots { margin-top: 10px; padding: 12px; background: #fff7ed; border: 1px solid #fed7aa; border-radius: 8px; display: none; }
+    .pivots {
+      margin-top: 10px;
+      padding: 12px 14px;
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      border-radius: 10px;
+      display: none;
+    }
     .pivots.active { display: block; }
-    .radio-item { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-weight: 500; font-size: 0.9rem; }
-    .radio-item input { width: auto; }
-    .check-item { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 0.9rem; }
-    .check-item input { width: auto; }
-    .summary { margin-top: 20px; padding: 16px; border-radius: 10px; background: #111827; color: #fff; }
-    .price { font-size: 1.6rem; font-weight: 700; color: #fb923c; margin: 4px 0; }
-    .detail { font-size: 0.85rem; color: #d1d5db; }
-    .btn { margin-top: 16px; width: 100%; padding: 13px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; font-size: 1rem; font-weight: 700; cursor: pointer; }
-    .btn:hover { background: var(--accent-dark); }
+    .pivots strong { display: block; margin-bottom: 6px; color: var(--green-dark); font-size: 0.9rem; }
+    .radio-item { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-weight: 500; font-size: 0.9rem; cursor: pointer; }
+    .radio-item input { width: auto; box-shadow: none; accent-color: var(--green); }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      padding: 12px 14px;
+      background: var(--red-soft);
+      border: 1px solid var(--red-border);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #991b1b;
+      cursor: pointer;
+    }
+    .check-item input { width: auto; box-shadow: none; accent-color: var(--red); }
+    .summary {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 14px;
+      background: #111315;
+      color: #ffffff;
+      border: 1px solid #27272a;
+    }
+    .price { font-size: 1.8rem; font-weight: 800; color: #ef4444; margin: 4px 0; }
+    .detail { font-size: 0.86rem; color: #e5e7eb; }
+    .btn {
+      margin-top: 16px;
+      width: 100%;
+      padding: 14px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--green);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(22, 101, 52, 0.25);
+    }
+    .btn:hover { background: var(--green-dark); }
   </style>
 </head>
 <body>
   <div class="container">
-    <h1>WaMei — Commander un livreur</h1>
-    <p class="sub">Estimation rapide par quartiers et points repères à Pointe-Noire.</p>
+    <div class="hero">
+      <span class="badge">WAMEI · Pointe-Noire</span>
+      <h1>Commander un livreur</h1>
+      <p class="sub">Estimation rapide par quartiers et points repères, validation en 1 clic sur WhatsApp.</p>
+    </div>
 
-    <form id="orderForm">
-      <div class="row group">
-        <div>
-          <label for="clientName">Nom & Prénom *</label>
-          <input id="clientName" type="text" required placeholder="Ex. Jean Mavoungou" />
-        </div>
-        <div>
-          <label for="clientPhone">Numéro WhatsApp *</label>
-          <input id="clientPhone" type="tel" required placeholder="Ex. +242 06 XXX XX XX" />
-        </div>
-      </div>
-
-      <div class="group">
-        <label for="pickupZone">Zone de récupération *</label>
-        <select id="pickupZone">
-          <optgroup label="Base (0 XAF de récup.)">
-            <option value="0" data-key="grand_marche" data-label="Grand Marché (Base)" selected>Grand Marché (Base)</option>
-          </optgroup>
-
-          <optgroup label="Zone 1 — Supplément +500 XAF (ordre A-Z)">
-            <option value="500" data-key="avenue_revolution" data-label="Avenue de la Révolution">Avenue de la Révolution</option>
-            <option value="500" data-key="base_industrielle" data-label="Base industrielle">Base industrielle</option>
-            <option value="500" data-key="centre_ville" data-label="Centre-ville">Centre-ville</option>
-            <option value="500" data-key="fouks" data-label="Fouks">Fouks</option>
-            <option value="500" data-key="kam_4" data-label="Kam 4">Kam 4</option>
-            <option value="500" data-key="la_base" data-label="La Base">La Base</option>
-            <option value="500" data-key="loandjili" data-label="Loandjili">Loandjili</option>
-            <option value="500" data-key="loandjili_faubourg" data-label="Loandjili Faubourg">Loandjili Faubourg</option>
-            <option value="500" data-key="makayabou" data-label="Makayabou">Makayabou</option>
-            <option value="500" data-key="marche_plateau" data-label="Marché Plateau">Marché Plateau</option>
-            <option value="500" data-key="matende" data-label="Matendé">Matendé</option>
-            <option value="500" data-key="mbota_rock" data-label="Mbota Rock">Mbota Rock</option>
-            <option value="500" data-key="mvou_mvou" data-label="Mvou-Mvou">Mvou-Mvou</option>
-            <option value="500" data-key="och" data-label="OCH">OCH</option>
-            <option value="500" data-key="roy" data-label="Roy">Roy</option>
-            <option value="500" data-key="socoprise" data-label="Socoprise">Socoprise</option>
-            <option value="500" data-key="songolo" data-label="Songolo">Songolo</option>
-            <option value="500" data-key="tie_tie" data-label="Tié-Tié">Tié-Tié</option>
-            <option value="500" data-key="warf" data-label="Warf">Warf</option>
-          </optgroup>
-
-          <optgroup label="Zone 2 — Supplément +1 000 XAF (ordre A-Z)">
-            <option value="1000" data-key="fond_tie_tie" data-label="Fond Tié-Tié">Fond Tié-Tié</option>
-            <option value="1000" data-key="mont_kamba" data-label="Mont Kamba">Mont Kamba</option>
-            <option value="1000" data-key="mpaka" data-label="Mpaka">Mpaka</option>
-            <option value="1000" data-key="nkouinkou" data-label="Nkouinkou">Nkouinkou</option>
-            <option value="1000" data-key="raffinerie" data-label="Raffinerie">Raffinerie</option>
-            <option value="1000" data-key="tchiali" data-label="Tchiali">Tchiali</option>
-            <option value="1000" data-key="tchystere" data-label="Tchystère">Tchystère</option>
-            <option value="1000" data-key="voungou" data-label="Voungou">Voungou</option>
-          </optgroup>
-
-          <optgroup label="Axes avec points pivots (ordre A-Z)">
-            <option value="pivot_pickup_mpita" data-key="mpita" data-label="Mpita">Mpita (avec précision)</option>
-            <option value="pivot_pickup_siafoumou" data-key="siafoumou" data-label="Siafoumou">Siafoumou (avant / après Le Lac)</option>
-            <option value="pivot_pickup_tchimbamba" data-key="tchimbamba_ngoyo" data-label="Tchimbamba / Ngoyo">Tchimbamba / Ngoyo (avant / après Deux Poteaux)</option>
-          </optgroup>
-        </select>
-
-        <div id="pivot_pickup_mpita" class="pivots">
-          <strong>Précision récupération Mpita :</strong>
-          <label class="radio-item"><input type="radio" name="pickupMpitaOpt" value="500" data-text="Mpita classique" checked /> Mpita classique (+500 XAF)</label>
-          <label class="radio-item"><input type="radio" name="pickupMpitaOpt" value="1000" data-text="Mpita vers Alexis Ndinga" /> Mpita vers Alexis Ndinga (+1 000 XAF)</label>
-        </div>
-
-        <div id="pivot_pickup_siafoumou" class="pivots">
-          <strong>Précision récupération Siafoumou :</strong>
-          <label class="radio-item"><input type="radio" name="pickupSiafoumouOpt" value="1000" data-text="Avant ou jusqu'à l'arrêt Le Lac" checked /> Avant ou jusqu'à l'arrêt Le Lac (+1 000 XAF)</label>
-          <label class="radio-item"><input type="radio" name="pickupSiafoumouOpt" value="1000" data-text="Après Le Lac / Mongopoukou jusqu'à la Commune" /> Après Le Lac / Mongopoukou jusqu'à la Commune (+1 000 XAF)</label>
-          <label class="radio-item"><input type="radio" name="pickupSiafoumouOpt" value="1500" data-text="Au-delà de la Commune vers Panneau 50" /> Au-delà de la Commune vers Panneau 50 (+1 500 XAF)</label>
-        </div>
-
-        <div id="pivot_pickup_tchimbamba" class="pivots">
-          <strong>Précision récupération Tchimbamba / Ngoyo :</strong>
-          <label class="radio-item"><input type="radio" name="pickupTchimbambaOpt" value="500" data-text="Tchimbamba avant Deux Poteaux" checked /> Tchimbamba avant Deux Poteaux (+500 XAF)</label>
-          <label class="radio-item"><input type="radio" name="pickupTchimbambaOpt" value="1000" data-text="Après Deux Poteaux jusqu'à Mayinga" /> Après Deux Poteaux jusqu'à Mayinga (+1 000 XAF)</label>
-          <label class="radio-item"><input type="radio" name="pickupTchimbambaOpt" value="1000" data-text="Au-delà de Mayinga" /> Au-delà de Mayinga (+1 000 XAF)</label>
+    <form id="orderForm" class="form-body">
+      <div class="step-box">
+        <div class="step-title">1. Vos informations</div>
+        <div class="row">
+          <div>
+            <label for="clientName">Nom & Prénom *</label>
+            <input id="clientName" type="text" required placeholder="Ex. Jean Mavoungou" />
+          </div>
+          <div>
+            <label for="clientPhone">Numéro WhatsApp *</label>
+            <input id="clientPhone" type="tel" required placeholder="Ex. +242 06 XXX XX XX" />
+          </div>
         </div>
       </div>
 
-      <div class="group">
-        <label for="pickupLandmark">Arrêt connu / Repère de récupération *</label>
-        <input id="pickupLandmark" type="text" required placeholder="Ex. Entrée Grand Marché, boutique..." />
+      <div class="step-box">
+        <div class="step-title">2. Point de récupération</div>
+        <div class="group">
+          <label for="pickupZone">Zone de récupération *</label>
+          <select id="pickupZone">
+            <optgroup label="Base (0 XAF de récup.)">
+              <option value="0" data-key="grand_marche" data-label="Grand Marché (Base)" selected>Grand Marché (Base)</option>
+            </optgroup>
+
+            <optgroup label="Zone 1 — Supplément +500 XAF (ordre A-Z)">
+              <option value="500" data-key="avenue_revolution" data-label="Avenue de la Révolution">Avenue de la Révolution</option>
+              <option value="500" data-key="base_industrielle" data-label="Base industrielle">Base industrielle</option>
+              <option value="500" data-key="centre_ville" data-label="Centre-ville">Centre-ville</option>
+              <option value="500" data-key="fouks" data-label="Fouks">Fouks</option>
+              <option value="500" data-key="kam_4" data-label="Kam 4">Kam 4</option>
+              <option value="500" data-key="la_base" data-label="La Base">La Base</option>
+              <option value="500" data-key="loandjili" data-label="Loandjili">Loandjili</option>
+              <option value="500" data-key="loandjili_faubourg" data-label="Loandjili Faubourg">Loandjili Faubourg</option>
+              <option value="500" data-key="makayabou" data-label="Makayabou">Makayabou</option>
+              <option value="500" data-key="marche_plateau" data-label="Marché Plateau">Marché Plateau</option>
+              <option value="500" data-key="matende" data-label="Matendé">Matendé</option>
+              <option value="500" data-key="mbota_rock" data-label="Mbota Rock">Mbota Rock</option>
+              <option value="500" data-key="mvou_mvou" data-label="Mvou-Mvou">Mvou-Mvou</option>
+              <option value="500" data-key="och" data-label="OCH">OCH</option>
+              <option value="500" data-key="roy" data-label="Roy">Roy</option>
+              <option value="500" data-key="socoprise" data-label="Socoprise">Socoprise</option>
+              <option value="500" data-key="songolo" data-label="Songolo">Songolo</option>
+              <option value="500" data-key="tie_tie" data-label="Tié-Tié">Tié-Tié</option>
+              <option value="500" data-key="warf" data-label="Warf">Warf</option>
+            </optgroup>
+
+            <optgroup label="Zone 2 — Supplément +1 000 XAF (ordre A-Z)">
+              <option value="1000" data-key="fond_tie_tie" data-label="Fond Tié-Tié">Fond Tié-Tié</option>
+              <option value="1000" data-key="mont_kamba" data-label="Mont Kamba">Mont Kamba</option>
+              <option value="1000" data-key="mpaka" data-label="Mpaka">Mpaka</option>
+              <option value="1000" data-key="nkouinkou" data-label="Nkouinkou">Nkouinkou</option>
+              <option value="1000" data-key="raffinerie" data-label="Raffinerie">Raffinerie</option>
+              <option value="1000" data-key="tchiali" data-label="Tchiali">Tchiali</option>
+              <option value="1000" data-key="tchystere" data-label="Tchystère">Tchystère</option>
+              <option value="1000" data-key="voungou" data-label="Voungou">Voungou</option>
+            </optgroup>
+
+            <optgroup label="Axes avec points pivots (ordre A-Z)">
+              <option value="pivot_pickup_mpita" data-key="mpita" data-label="Mpita">Mpita (avec précision)</option>
+              <option value="pivot_pickup_siafoumou" data-key="siafoumou" data-label="Siafoumou">Siafoumou (avant / après Le Lac)</option>
+              <option value="pivot_pickup_tchimbamba" data-key="tchimbamba_ngoyo" data-label="Tchimbamba / Ngoyo">Tchimbamba / Ngoyo (avant / après Deux Poteaux)</option>
+            </optgroup>
+          </select>
+
+          <div id="pivot_pickup_mpita" class="pivots">
+            <strong>Précision récupération Mpita :</strong>
+            <label class="radio-item"><input type="radio" name="pickupMpitaOpt" value="500" data-text="Mpita classique" checked /> Mpita classique (+500 XAF)</label>
+            <label class="radio-item"><input type="radio" name="pickupMpitaOpt" value="1000" data-text="Mpita vers Alexis Ndinga" /> Mpita vers Alexis Ndinga (+1 000 XAF)</label>
+          </div>
+
+          <div id="pivot_pickup_siafoumou" class="pivots">
+            <strong>Précision récupération Siafoumou :</strong>
+            <label class="radio-item"><input type="radio" name="pickupSiafoumouOpt" value="1000" data-text="Avant ou jusqu'à l'arrêt Le Lac" checked /> Avant ou jusqu'à l'arrêt Le Lac (+1 000 XAF)</label>
+            <label class="radio-item"><input type="radio" name="pickupSiafoumouOpt" value="1000" data-text="Après Le Lac / Mongopoukou jusqu'à la Commune" /> Après Le Lac / Mongopoukou jusqu'à la Commune (+1 000 XAF)</label>
+            <label class="radio-item"><input type="radio" name="pickupSiafoumouOpt" value="1500" data-text="Au-delà de la Commune vers Panneau 50" /> Au-delà de la Commune vers Panneau 50 (+1 500 XAF)</label>
+          </div>
+
+          <div id="pivot_pickup_tchimbamba" class="pivots">
+            <strong>Précision récupération Tchimbamba / Ngoyo :</strong>
+            <label class="radio-item"><input type="radio" name="pickupTchimbambaOpt" value="500" data-text="Tchimbamba avant Deux Poteaux" checked /> Tchimbamba avant Deux Poteaux (+500 XAF)</label>
+            <label class="radio-item"><input type="radio" name="pickupTchimbambaOpt" value="1000" data-text="Après Deux Poteaux jusqu'à Mayinga" /> Après Deux Poteaux jusqu'à Mayinga (+1 000 XAF)</label>
+            <label class="radio-item"><input type="radio" name="pickupTchimbambaOpt" value="1000" data-text="Au-delà de Mayinga" /> Au-delà de Mayinga (+1 000 XAF)</label>
+          </div>
+        </div>
+
+        <div class="group">
+          <label for="pickupLandmark">Arrêt connu / Repère de récupération *</label>
+          <input id="pickupLandmark" type="text" required placeholder="Ex. Entrée Grand Marché, boutique..." />
+        </div>
       </div>
 
-      <div class="group">
-        <label for="dropoffZone">Quartier de livraison *</label>
-        <select id="dropoffZone">
-          <optgroup label="Livraison 1 500 XAF (ordre A-Z)">
-            <option value="1500" data-key="avenue_revolution" data-label="Avenue de la Révolution">Avenue de la Révolution</option>
-            <option value="1500" data-key="base_industrielle" data-label="Base industrielle">Base industrielle</option>
-            <option value="1500" data-key="centre_ville" data-label="Centre-ville">Centre-ville</option>
-            <option value="1500" data-key="fouks" data-label="Fouks">Fouks</option>
-            <option value="1500" data-key="kam_4" data-label="Kam 4">Kam 4</option>
-            <option value="1500" data-key="la_base" data-label="La Base">La Base</option>
-            <option value="1500" data-key="loandjili" data-label="Loandjili">Loandjili</option>
-            <option value="1500" data-key="loandjili_faubourg" data-label="Loandjili Faubourg">Loandjili Faubourg</option>
-            <option value="1500" data-key="makayabou" data-label="Makayabou">Makayabou</option>
-            <option value="1500" data-key="marche_plateau" data-label="Marché Plateau">Marché Plateau</option>
-            <option value="1500" data-key="matende" data-label="Matendé">Matendé</option>
-            <option value="1500" data-key="mbota_rock" data-label="Mbota Rock">Mbota Rock</option>
-            <option value="1500" data-key="mvou_mvou" data-label="Mvou-Mvou">Mvou-Mvou</option>
-            <option value="1500" data-key="och" data-label="OCH">OCH</option>
-            <option value="1500" data-key="roy" data-label="Roy">Roy</option>
-            <option value="1500" data-key="socoprise" data-label="Socoprise">Socoprise</option>
-            <option value="1500" data-key="songolo" data-label="Songolo">Songolo</option>
-            <option value="1500" data-key="tie_tie" data-label="Tié-Tié" selected>Tié-Tié</option>
-            <option value="1500" data-key="warf" data-label="Warf">Warf</option>
-          </optgroup>
+      <div class="step-box">
+        <div class="step-title">3. Point de livraison</div>
+        <div class="group">
+          <label for="dropoffZone">Quartier de livraison *</label>
+          <select id="dropoffZone">
+            <optgroup label="Livraison 1 500 XAF (ordre A-Z)">
+              <option value="1500" data-key="avenue_revolution" data-label="Avenue de la Révolution">Avenue de la Révolution</option>
+              <option value="1500" data-key="base_industrielle" data-label="Base industrielle">Base industrielle</option>
+              <option value="1500" data-key="centre_ville" data-label="Centre-ville">Centre-ville</option>
+              <option value="1500" data-key="fouks" data-label="Fouks">Fouks</option>
+              <option value="1500" data-key="kam_4" data-label="Kam 4">Kam 4</option>
+              <option value="1500" data-key="la_base" data-label="La Base">La Base</option>
+              <option value="1500" data-key="loandjili" data-label="Loandjili">Loandjili</option>
+              <option value="1500" data-key="loandjili_faubourg" data-label="Loandjili Faubourg">Loandjili Faubourg</option>
+              <option value="1500" data-key="makayabou" data-label="Makayabou">Makayabou</option>
+              <option value="1500" data-key="marche_plateau" data-label="Marché Plateau">Marché Plateau</option>
+              <option value="1500" data-key="matende" data-label="Matendé">Matendé</option>
+              <option value="1500" data-key="mbota_rock" data-label="Mbota Rock">Mbota Rock</option>
+              <option value="1500" data-key="mvou_mvou" data-label="Mvou-Mvou">Mvou-Mvou</option>
+              <option value="1500" data-key="och" data-label="OCH">OCH</option>
+              <option value="1500" data-key="roy" data-label="Roy">Roy</option>
+              <option value="1500" data-key="socoprise" data-label="Socoprise">Socoprise</option>
+              <option value="1500" data-key="songolo" data-label="Songolo">Songolo</option>
+              <option value="1500" data-key="tie_tie" data-label="Tié-Tié" selected>Tié-Tié</option>
+              <option value="1500" data-key="warf" data-label="Warf">Warf</option>
+            </optgroup>
 
-          <optgroup label="Livraison 2 000 XAF (ordre A-Z)">
-            <option value="2000" data-key="fond_tie_tie" data-label="Fond Tié-Tié">Fond Tié-Tié</option>
-            <option value="2000" data-key="mont_kamba" data-label="Mont Kamba">Mont Kamba</option>
-            <option value="2000" data-key="nkouinkou" data-label="Nkouinkou">Nkouinkou</option>
-            <option value="2000" data-key="raffinerie" data-label="Raffinerie">Raffinerie</option>
-            <option value="2000" data-key="tchiali" data-label="Tchiali">Tchiali</option>
-            <option value="2000" data-key="voungou" data-label="Voungou">Voungou</option>
-          </optgroup>
+            <optgroup label="Livraison 2 000 XAF (ordre A-Z)">
+              <option value="2000" data-key="fond_tie_tie" data-label="Fond Tié-Tié">Fond Tié-Tié</option>
+              <option value="2000" data-key="mont_kamba" data-label="Mont Kamba">Mont Kamba</option>
+              <option value="2000" data-key="nkouinkou" data-label="Nkouinkou">Nkouinkou</option>
+              <option value="2000" data-key="raffinerie" data-label="Raffinerie">Raffinerie</option>
+              <option value="2000" data-key="tchiali" data-label="Tchiali">Tchiali</option>
+              <option value="2000" data-key="voungou" data-label="Voungou">Voungou</option>
+            </optgroup>
 
-          <optgroup label="Livraison 2 500 XAF (ordre A-Z)">
-            <option value="2500" data-key="mpaka" data-label="Mpaka">Mpaka</option>
-            <option value="2500" data-key="tchystere" data-label="Tchystère">Tchystère</option>
-          </optgroup>
+            <optgroup label="Livraison 2 500 XAF (ordre A-Z)">
+              <option value="2500" data-key="mpaka" data-label="Mpaka">Mpaka</option>
+              <option value="2500" data-key="tchystere" data-label="Tchystère">Tchystère</option>
+            </optgroup>
 
-          <optgroup label="Axes avec points pivots (ordre A-Z)">
-            <option value="pivot_mpita" data-key="mpita" data-label="Mpita">Mpita (avec précision)</option>
-            <option value="pivot_siafoumou" data-key="siafoumou" data-label="Siafoumou">Siafoumou (avant / après Le Lac)</option>
-            <option value="pivot_tchimbamba" data-key="tchimbamba_ngoyo" data-label="Tchimbamba / Ngoyo">Tchimbamba / Ngoyo (avant / après Deux Poteaux)</option>
-          </optgroup>
-        </select>
+            <optgroup label="Axes avec points pivots (ordre A-Z)">
+              <option value="pivot_mpita" data-key="mpita" data-label="Mpita">Mpita (avec précision)</option>
+              <option value="pivot_siafoumou" data-key="siafoumou" data-label="Siafoumou">Siafoumou (avant / après Le Lac)</option>
+              <option value="pivot_tchimbamba" data-key="tchimbamba_ngoyo" data-label="Tchimbamba / Ngoyo">Tchimbamba / Ngoyo (avant / après Deux Poteaux)</option>
+            </optgroup>
+          </select>
 
-        <div id="pivot_mpita" class="pivots">
-          <strong>Précision Mpita :</strong>
-          <label class="radio-item"><input type="radio" name="mpitaOpt" value="1500" data-text="Mpita classique" checked /> Mpita classique (1 500 XAF)</label>
-          <label class="radio-item"><input type="radio" name="mpitaOpt" value="2000" data-text="Mpita vers Alexis Ndinga" /> Mpita vers Alexis Ndinga (2 000 XAF)</label>
+          <div id="pivot_mpita" class="pivots">
+            <strong>Précision Mpita :</strong>
+            <label class="radio-item"><input type="radio" name="mpitaOpt" value="1500" data-text="Mpita classique" checked /> Mpita classique (1 500 XAF)</label>
+            <label class="radio-item"><input type="radio" name="mpitaOpt" value="2000" data-text="Mpita vers Alexis Ndinga" /> Mpita vers Alexis Ndinga (2 000 XAF)</label>
+          </div>
+
+          <div id="pivot_siafoumou" class="pivots">
+            <strong>Précision Siafoumou :</strong>
+            <label class="radio-item"><input type="radio" name="siafoumouOpt" value="2000" data-text="Avant ou jusqu'à l'arrêt Le Lac" checked /> Avant ou jusqu'à l'arrêt Le Lac (2 000 XAF)</label>
+            <label class="radio-item"><input type="radio" name="siafoumouOpt" value="2500" data-text="Après Le Lac / Mongopoukou jusqu'à la Commune" /> Après Le Lac / Mongopoukou jusqu'à la Commune (2 500 XAF)</label>
+            <label class="radio-item"><input type="radio" name="siafoumouOpt" value="3000" data-text="Au-delà de la Commune vers Panneau 50" /> Au-delà de la Commune vers Panneau 50 (3 000 XAF)</label>
+          </div>
+
+          <div id="pivot_tchimbamba" class="pivots">
+            <strong>Précision Tchimbamba / Ngoyo :</strong>
+            <label class="radio-item"><input type="radio" name="tchimbambaOpt" value="1500" data-text="Tchimbamba avant Deux Poteaux" checked /> Tchimbamba avant Deux Poteaux (1 500 XAF)</label>
+            <label class="radio-item"><input type="radio" name="tchimbambaOpt" value="2000" data-text="Après Deux Poteaux jusqu'à Mayinga" /> Après Deux Poteaux jusqu'à Mayinga (2 000 XAF)</label>
+            <label class="radio-item"><input type="radio" name="tchimbambaOpt" value="2500" data-text="Au-delà de Mayinga" /> Au-delà de Mayinga (2 500 XAF)</label>
+          </div>
         </div>
 
-        <div id="pivot_siafoumou" class="pivots">
-          <strong>Précision Siafoumou :</strong>
-          <label class="radio-item"><input type="radio" name="siafoumouOpt" value="2000" data-text="Avant ou jusqu'à l'arrêt Le Lac" checked /> Avant ou jusqu'à l'arrêt Le Lac (2 000 XAF)</label>
-          <label class="radio-item"><input type="radio" name="siafoumouOpt" value="2500" data-text="Après Le Lac / Mongopoukou jusqu'à la Commune" /> Après Le Lac / Mongopoukou jusqu'à la Commune (2 500 XAF)</label>
-          <label class="radio-item"><input type="radio" name="siafoumouOpt" value="3000" data-text="Au-delà de la Commune vers Panneau 50" /> Au-delà de la Commune vers Panneau 50 (3 000 XAF)</label>
+        <div class="group">
+          <label for="dropoffLandmark">Arrêt connu / Repère de livraison *</label>
+          <input id="dropoffLandmark" type="text" required placeholder="Ex. Mayinga, Cowbel, Pharmacie, Station..." />
         </div>
-
-        <div id="pivot_tchimbamba" class="pivots">
-          <strong>Précision Tchimbamba / Ngoyo :</strong>
-          <label class="radio-item"><input type="radio" name="tchimbambaOpt" value="1500" data-text="Tchimbamba avant Deux Poteaux" checked /> Tchimbamba avant Deux Poteaux (1 500 XAF)</label>
-          <label class="radio-item"><input type="radio" name="tchimbambaOpt" value="2000" data-text="Après Deux Poteaux jusqu'à Mayinga" /> Après Deux Poteaux jusqu'à Mayinga (2 000 XAF)</label>
-          <label class="radio-item"><input type="radio" name="tchimbambaOpt" value="2500" data-text="Au-delà de Mayinga" /> Au-delà de Mayinga (2 500 XAF)</label>
-        </div>
-      </div>
-
-      <div class="group">
-        <label for="dropoffLandmark">Arrêt connu / Repère de livraison *</label>
-        <input id="dropoffLandmark" type="text" required placeholder="Ex. Mayinga, Cowbel, Pharmacie, Station..." />
       </div>
 
       <label class="check-item">
