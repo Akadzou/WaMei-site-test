@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WAMEI — Livraison rapide à Pointe-Noire</title>
+  <title>WAMEI — Livraison, Marché & Location de véhicules à Pointe-Noire</title>
   <style>
     :root {
       --bg: #f3f5f4;
@@ -73,9 +73,9 @@
       font-weight: 700;
       margin-bottom: 14px;
     }
-    h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); line-height: 1.12; margin: 0 0 14px; color: var(--ink); }
+    h1 { font-size: clamp(1.85rem, 4.8vw, 2.75rem); line-height: 1.13; margin: 0 0 14px; color: var(--ink); }
     h1 span.highlight { color: var(--green); }
-    .lead { font-size: 1.02rem; color: var(--muted); max-width: 620px; margin: 0 0 22px; }
+    .lead { font-size: 1.02rem; color: var(--muted); max-width: 640px; margin: 0 0 22px; }
     .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
     .btn-primary {
       background: var(--green); color: #fff; text-decoration: none;
@@ -95,73 +95,102 @@
     .dot-green { width: 10px; height: 10px; border-radius: 999px; background: var(--green); flex: 0 0 auto; }
     .dot-red { width: 10px; height: 10px; border-radius: 999px; background: var(--red); flex: 0 0 auto; }
 
-    /* Phone mock with tracking & mobile money */
+    /* Realistic smartphone mockup (iPhone / Galaxy proportions) */
     .showcase-card {
       background: var(--card);
       border: 1px solid #e5e7eb;
       border-radius: 22px;
-      padding: 24px;
+      padding: 26px 20px;
       box-shadow: 0 12px 30px rgba(17, 19, 21, 0.06);
-      position: relative;
-      display: grid;
-      place-items: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
     }
     .phone {
-      width: 290px;
+      width: 215px;
+      aspect-ratio: 9 / 19.5;
       background: #111315;
       border-radius: 34px;
-      padding: 12px;
-      box-shadow: 0 18px 40px rgba(0,0,0,0.22);
+      padding: 9px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.24);
+      position: relative;
+      display: flex;
+    }
+    .phone-notch {
+      position: absolute;
+      top: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 68px;
+      height: 16px;
+      background: #111315;
+      border-radius: 999px;
+      z-index: 4;
     }
     .phone-screen {
+      flex: 1;
       background: #f8fafc;
-      border-radius: 24px;
+      border-radius: 26px;
       overflow: hidden;
-      padding: 14px;
-    }
-    .map-box {
-      height: 170px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #dcfce7 0%, #e2e8f0 55%, #fef2f2 100%);
-      border: 1px solid #cbd5e1;
-      padding: 12px;
+      padding: 34px 10px 10px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      margin-bottom: 10px;
+    }
+    .map-box {
+      flex: 1;
+      border-radius: 14px;
+      background: linear-gradient(155deg, #dcfce7 0%, #e2e8f0 52%, #fef2f2 100%);
+      border: 1px solid #cbd5e1;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      margin-bottom: 8px;
     }
     .route-pill {
       align-self: flex-start;
       background: #111315;
       color: #fff;
-      font-size: 0.75rem;
+      font-size: 0.68rem;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 4px 8px;
       border-radius: 999px;
     }
     .route-status {
       background: #fff;
-      border-left: 4px solid var(--green);
-      padding: 8px 10px;
+      border-left: 3px solid var(--green);
+      padding: 7px 8px;
       border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .phone-footer-info {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 7px 8px;
+      font-size: 0.68rem;
+      color: var(--muted);
     }
     .float-badge {
-      margin-top: 12px;
       display: inline-flex;
       align-items: center;
       gap: 8px;
       background: #fff;
       border: 1px solid var(--border);
-      padding: 8px 14px;
+      padding: 9px 15px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 700;
       box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+      text-decoration: none;
     }
     .float-badge.track { border-color: var(--green-border); color: var(--green-dark); }
-    .float-badge.momo { border-color: var(--red-border); color: var(--red-dark); }
+    .float-badge.fleet { border-color: var(--red-border); color: var(--red-dark); }
+    .float-badge.fleet:hover { background: var(--red-soft); }
 
     /* Cards grid */
     .section-tag {
@@ -189,26 +218,30 @@
     .info-card h3 { margin: 0 0 8px; font-size: 1.1rem; }
     .info-card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
 
-    /* Horizontal swipe carousel */
-    .carousel {
-      display: flex;
-      gap: 16px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      padding-bottom: 12px;
-      margin-top: 18px;
-    }
-    .slide {
-      flex: 0 0 260px;
-      scroll-snap-align: start;
+    /* 2 Links block (Section 4) */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 18px; }
+    @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+    .link-card {
       background: var(--card);
       border: 1px solid var(--border);
+      border-left: 5px solid var(--green);
       border-radius: 18px;
-      padding: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 8px 20px rgba(17, 19, 21, 0.05);
     }
-    .slide-step { font-weight: 800; color: var(--green); font-size: 0.85rem; }
-    .slide h4 { margin: 6px 0 8px; font-size: 1.05rem; }
-    .slide p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .link-card.vehicles { border-left-color: var(--red); }
+    .link-card h3 { margin: 0 0 8px; font-size: 1.2rem; }
+    .link-card p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+    .btn-red {
+      background: var(--red); color: #fff; text-decoration: none;
+      padding: 12px 18px; border-radius: 10px; font-weight: 700; font-size: 0.92rem;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-red:hover { background: var(--red-dark); }
 
     /* Calculator & Contact */
     .panel {
@@ -268,11 +301,11 @@
     <div class="nav-wrap">
       <a class="brand" href="#">
         <span class="brand-mark">W</span>
-        <span>WAMEI</span>
+        <span>WAMEI ⚡</span>
       </a>
       <nav class="nav-links">
-        <a href="#societe">WAMEI</a>
-        <a href="#parcours">Parcours</a>
+        <a href="#services">Services</a>
+        <a href="#catalogue">Partenaires & Véhicules</a>
         <a href="#commander">Commander</a>
         <a href="#contact">Contact WhatsApp</a>
       </nav>
@@ -280,117 +313,99 @@
   </header>
 
   <main class="wrap">
-    <!-- Hero -->
+    <!-- 1. Hero & accroche vendeuse -->
     <section class="reveal">
-      <div class="pill">Pointe-Noire · République du Congo</div>
-      <h1>La livraison rapide, <span class="highlight">simple et directe</span> à Pointe-Noire</h1>
+      <div class="pill">📍 Pointe-Noire · Service terrain WAMEI</div>
+      <h1>Votre course livrée, votre marché fait, <span class="highlight">votre véhicule prêt à rouler</span> 🚀</h1>
       <p class="lead">
-        WAMEI relie vos commandes aux livreurs sur le terrain à Pointe-Noire — repas, boutiques, courses et colis — avec calcul clair et confirmation rapide sur WhatsApp.
+        Fini les allers-retours épuisants à Pointe-Noire : WAMEI prend en charge vos livraisons, fait votre marché à votre place et met à disposition des véhicules de service et de luxe 💼✨.
       </p>
       <div class="cta-row">
-        <a class="btn-primary" href="#commander">Commander un livreur →</a>
-        <a class="btn-secondary" href="#contact">Nous contacter</a>
+        <a class="btn-primary" href="#commander">🚴 Commander un livreur</a>
+        <a class="btn-secondary" href="#contact">💬 Nous contacter</a>
       </div>
 
       <ul class="perks">
-        <li><span class="dot-green"></span> Restaurants, boutiques, tailleurs et courses quotidiennes</li>
-        <li><span class="dot-red"></span> Paiement espèces ou Mobile Money à la livraison</li>
-        <li><span class="dot-green"></span> Livraison à moto dans les quartiers de Pointe-Noire</li>
+        <li><span class="dot-green"></span> 🍽️👗✂️ Restaurants, boutiques, tailleurs et e-commerce</li>
+        <li><span class="dot-green"></span> 🛒 Nous faisons votre marché à votre place</li>
+        <li><span class="dot-red"></span> 💵📱 Paiement en espèces ou par Mobile Money</li>
+        <li><span class="dot-red"></span> 🚗✨ Location des véhicules de service et de luxe disponibles à Pointe-Noire</li>
       </ul>
 
+      <!-- 2. Téléphone réaliste -->
       <div class="showcase-card">
-        <div class="float-badge track">● Suivi de la course en direct sur WhatsApp</div>
+        <div class="float-badge track">📲📍 Suivi de la course en direct sur WhatsApp</div>
         <div class="phone">
+          <div class="phone-notch"></div>
           <div class="phone-screen">
             <div class="map-box">
-              <span class="route-pill">Course WAMEI · Pointe-Noire</span>
-              <div class="route-status">Livreur en route · Repère et tarif confirmés</div>
+              <span class="route-pill">WAMEI · Pointe-Noire</span>
+              <div class="route-status">🛵 Course suivie sur WhatsApp · Repère validé</div>
             </div>
-            <div style="font-size:0.82rem; font-weight:700; color:#111315;">Statut : Prise en charge & livraison</div>
-            <div style="font-size:0.76rem; color:#4b5563;">Même quartier à 1 000 XAF · Majoration nuit après 18h30</div>
+            <div class="phone-footer-info">
+              <strong>✅ Tarif calculé automatiquement</strong><br />
+              Même quartier 1 000 XAF · Nuit +500 XAF après 18h30
+            </div>
           </div>
         </div>
-        <div class="float-badge momo">● Mobile Money & Espèces</div>
+        <a class="float-badge fleet" href="vehicules.html">🚗 Location de véhicules disponibles →</a>
       </div>
     </section>
 
-    <!-- 3 acteurs -->
-    <section id="societe" class="reveal">
-      <span class="section-tag">WAMEI sur le terrain</span>
-      <h2>Un service clair pour chaque acteur</h2>
-      <p class="lead">Une organisation simple pensée pour la réalité des quartiers et des arrêts connus à Pointe-Noire.</p>
+    <!-- 3. WAMEI sur le terrain : 3 cartes -->
+    <section id="services" class="reveal">
+      <span class="section-tag">🌍 WAMEI sur le terrain</span>
+      <h2>Ce que WAMEI vous apporte au quotidien</h2>
+      <p class="lead">Des solutions concrètes pour vos déplacements, vos courses et vos activités à Pointe-Noire 🤝.</p>
       <div class="grid-3">
         <div class="info-card">
-          <div class="num">01</div>
+          <div class="num">01 · 👤</div>
           <h3>Clients</h3>
-          <p>Estimez le tarif en quelques secondes avec vos repères et validez votre commande directement sur WhatsApp.</p>
+          <p>Commandez un livreur, demandez qu'on fasse votre marché à votre place et suivez votre course simplement sur WhatsApp 🛍️📲.</p>
         </div>
         <div class="info-card">
-          <div class="num">02</div>
-          <h3>Livreurs WAMEI</h3>
-          <p>Récupèrent le colis au point indiqué et livrent jusqu'au repère du destinataire dans toute la ville.</p>
+          <div class="num">02 · 🚗</div>
+          <h3>Location de véhicules</h3>
+          <p>Accédez à la location de véhicules de service et de luxe disponibles à Pointe-Noire selon vos besoins pros ou personnels ✨🔑.</p>
         </div>
         <div class="info-card">
-          <div class="num">03</div>
+          <div class="num">03 · 🏪</div>
           <h3>Partenaires locaux</h3>
-          <p>Restaurants, commerces et vendeurs s'appuient sur WAMEI pour expédier leurs commandes sans lourdeur.</p>
+          <p>Restaurants et restaurants en ligne, commerces et commerce en ligne, tailleurs, vendeurs et magasins : confiez vos livraisons et courses à WAMEI 📦🤝.</p>
         </div>
       </div>
     </section>
 
-    <!-- Carrousel horizontal -->
-    <section id="parcours" class="reveal">
-      <span class="section-tag">Parcours WAMEI</span>
-      <h2>Faites glisser pour voir chaque étape</h2>
-      <p class="lead">Un fonctionnement direct, sans installation d'application obligatoire.</p>
+    <!-- 4. Deux liens vers les autres pages (Produits partenaires & Véhicules) -->
+    <section id="catalogue" class="reveal">
+      <span class="section-tag">🔗 Accès direct WAMEI</span>
+      <h2>Découvrez les produits partenaires et nos véhicules</h2>
+      <p class="lead">Accédez directement aux pages dédiées pour consulter les offres des partenaires ou réserver un véhicule 🚘🛍️.</p>
 
-      <div class="carousel">
-        <div class="slide">
-          <div class="slide-step">ÉTAPE 01</div>
-          <h4>Récupération & repère</h4>
-          <p>Choisissez la zone de retrait (Grand Marché ou quartier) et précisez l'arrêt connu.</p>
+      <div class="grid-2">
+        <div class="link-card">
+          <div>
+            <div class="num">🛍️ CATALOGUE PARTENAIRES</div>
+            <h3>Produits de nos différents partenaires</h3>
+            <p>Retrouvez les offres de nos restaurants, restaurants en ligne, commerces, commerce en ligne, tailleurs, vendeurs et magasins partenaires.</p>
+          </div>
+          <a class="btn-primary" href="produits-partenaires.html">Voir les produits partenaires →</a>
         </div>
-        <div class="slide">
-          <div class="slide-step">ÉTAPE 02</div>
-          <h4>Livraison & points pivots</h4>
-          <p>Sélectionnez le quartier de dépôt et précisez avant/après sur Siafoumou, Tchimbamba/Ngoyo ou Mpita.</p>
-        </div>
-        <div class="slide">
-          <div class="slide-step">ÉTAPE 03</div>
-          <h4>Tarif automatique</h4>
-          <p>Le prix s'ajuste selon la zone, la règle du même quartier (1 000 XAF) et l'heure après 18h30.</p>
-        </div>
-        <div class="slide">
-          <div class="slide-step">ÉTAPE 04</div>
-          <h4>Envoi WhatsApp</h4>
-          <p>La fiche complète part en un clic vers l'équipe WAMEI pour le suivi de la course.</p>
-        </div>
-        <div class="slide">
-          <div class="slide-step">ÉTAPE 05</div>
-          <h4>Paiement & notation</h4>
-          <p>Réglez en espèces ou Mobile Money à la livraison et partagez votre note après la course.</p>
-        </div>
-      </div>
 
-      <div class="grid-3">
-        <div class="info-card">
-          <h3>Suivi de la course</h3>
-          <p>Suivez l'avancement de votre prise en charge jusqu'à la remise du colis.</p>
-        </div>
-        <div class="info-card">
-          <h3>Paiement à la livraison</h3>
-          <p>En espèces ou via Mobile Money selon ce qui vous arrange.</p>
-        </div>
-        <div class="info-card">
-          <h3>Notation client</h3>
-          <p>Notez votre livraison pour maintenir un service rapide et fiable à Pointe-Noire.</p>
+        <div class="link-card vehicles">
+          <div>
+            <div class="num">🚗 FLOTTE WAMEI</div>
+            <h3>Véhicules de service et de luxe</h3>
+            <p>Consultez les véhicules disponibles à Pointe-Noire et demandez votre location rapidement sur WhatsApp.</p>
+          </div>
+          <a class="btn-red" href="vehicules.html">Voir les véhicules disponibles →</a>
         </div>
       </div>
     </section>
 
     <!-- Calculateur de commande -->
     <section id="commander" class="reveal">
-      <span class="section-tag">Simulateur de commande</span>
+      <span class="section-tag">🧮 Simulateur de commande</span>
       <h2>Estimez et commandez votre livreur</h2>
       <div class="panel">
         <form id="orderForm">
@@ -542,17 +557,17 @@
 
           <label class="check-item">
             <input id="nightRate" type="checkbox" />
-            Course après 18h30 (+500 XAF — sécurité livreurs de nuit)
+            🌙 Course après 18h30 (+500 XAF — sécurité livreurs de nuit)
           </label>
 
           <div class="price-box">
-            <div style="font-size:0.85rem; color:#d1d5db;">Tarif estimé</div>
+            <div style="font-size:0.85rem; color:#d1d5db;">💰 Tarif estimé</div>
             <div id="totalPrice" class="price-val">1 500 XAF</div>
             <div id="priceBreakdown" style="font-size:0.86rem; color:#e5e7eb;">Livraison : 1 500 XAF · Récupération : 0 XAF</div>
           </div>
 
           <button type="submit" class="btn-primary" style="width:100%; justify-content:center; margin-top:16px;">
-            Commander sur WhatsApp
+            📲 Commander sur WhatsApp
           </button>
         </form>
       </div>
@@ -561,17 +576,17 @@
     <!-- Bandeau vert -->
     <section class="reveal">
       <div class="green-banner">
-        <h2>Une question, un partenariat à Pointe-Noire ?</h2>
-        <p>Boutique, restaurant ou besoin régulier de courses : contactez WAMEI directement sur WhatsApp.</p>
-        <a class="btn-white" href="#contact">Écrire sur WhatsApp</a>
+        <h2>Besoin d'un livreur, de faire votre marché ou de louer un véhicule ? 🚗🛒</h2>
+        <p>Écrivez directement à l'équipe WAMEI sur WhatsApp pour votre commande ou votre demande de location.</p>
+        <a class="btn-white" href="#contact">💬 Contacter WAMEI sur WhatsApp</a>
       </div>
     </section>
 
     <!-- Formulaire de contact vers WhatsApp -->
     <section id="contact" class="reveal">
-      <span class="section-tag">Contact direct</span>
+      <span class="section-tag">💬 Contact direct</span>
       <h2>Écrivez-nous sur WhatsApp</h2>
-      <p class="lead">Remplissez vos informations : le message s'ouvre prêt à être envoyé sur WhatsApp.</p>
+      <p class="lead">Remplissez vos informations : votre message est préparé pour s'ouvrir directement sur WhatsApp.</p>
 
       <div class="panel">
         <form id="contactForm">
@@ -586,15 +601,15 @@
             </div>
           </div>
           <div class="group">
-            <label for="contactArea">Zone / Quartier</label>
-            <input id="contactArea" type="text" placeholder="Ex. Grand Marché, Tié-Tié, Mpaka..." />
+            <label for="contactArea">Zone / Quartier ou service concerné</label>
+            <input id="contactArea" type="text" placeholder="Ex. Marché, location véhicule, partenariat..." />
           </div>
           <div class="group">
             <label for="contactMsg">Message *</label>
-            <textarea id="contactMsg" rows="4" required placeholder="Votre question, demande de partenariat ou précision..."></textarea>
+            <textarea id="contactMsg" rows="4" required placeholder="Votre question, demande de marché, location de véhicule ou partenariat..."></textarea>
           </div>
           <button type="submit" class="btn-primary" style="width:100%; justify-content:center;">
-            Envoyer sur WhatsApp
+            📲 Envoyer sur WhatsApp
           </button>
         </form>
       </div>
@@ -604,12 +619,12 @@
   <footer>
     <div class="footer-inner">
       <div>
-        <strong style="color:#fff; font-size:1.05rem;">WAMEI</strong><br />
-        Livraison rapide à Pointe-Noire · République du Congo
+        <strong style="color:#fff; font-size:1.05rem;">WAMEI ⚡</strong><br />
+        Livraison, marché & location de véhicules à Pointe-Noire
       </div>
       <div>
-        <a href="#societe" style="color:#d1d5db; text-decoration:none; margin-right:14px;">WAMEI</a>
-        <a href="#parcours" style="color:#d1d5db; text-decoration:none; margin-right:14px;">Parcours</a>
+        <a href="produits-partenaires.html" style="color:#d1d5db; text-decoration:none; margin-right:14px;">🛍️ Produits partenaires</a>
+        <a href="vehicules.html" style="color:#d1d5db; text-decoration:none; margin-right:14px;">🚗 Véhicules</a>
         <a href="#commander" style="color:#d1d5db; text-decoration:none; margin-right:14px;">Commander</a>
         <a href="#contact" style="color:#d1d5db; text-decoration:none;">Contact</a>
       </div>
@@ -620,7 +635,6 @@
     const WHATSAPP_NUMBER = "242068373727";
     const SAME_ZONE_DELIVERY_PRICE = 1000;
 
-    // Animation d'apparition fluide au défilement
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -631,7 +645,6 @@
     }, { threshold: 0.12 });
     document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 
-    // Calculateur de livraison
     const pickupZoneEl = document.getElementById("pickupZone");
     const dropoffZoneEl = document.getElementById("dropoffZone");
     const nightRateEl = document.getElementById("nightRate");
@@ -744,7 +757,7 @@
         `*CONTACT SITE WAMEI*\n` +
         `• *Nom :* ${name}\n` +
         (email ? `• *Contact :* ${email}\n` : "") +
-        (area ? `• *Zone :* ${area}\n` : "") +
+        (area ? `• *Zone / Service :* ${area}\n` : "") +
         `• *Message :* ${message}`;
 
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
