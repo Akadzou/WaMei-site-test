@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WAMEI — Commander un livreur à Pointe-Noire</title>
+  <title>WAMEI — Livraison rapide à Pointe-Noire</title>
   <style>
     :root {
-      --bg: #f1f4f2;
+      --bg: #f3f5f4;
       --card: #ffffff;
       --soft: #f8faf9;
       --ink: #111315;
@@ -16,322 +16,622 @@
       --green-soft: #f0fdf4;
       --green-border: #86efac;
       --red: #dc2626;
+      --red-dark: #b91c1c;
       --red-soft: #fef2f2;
       --red-border: #fca5a5;
       --border: #d1d5db;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--ink); padding: 20px; }
-    .container {
-      max-width: 650px;
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.5; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .nav-wrap {
+      max-width: 1040px;
       margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 1.05rem; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 999px;
+      background: var(--ink); border: 2px solid var(--green);
+      display: grid; place-items: center; color: var(--red); font-weight: 900; font-size: 0.9rem;
+    }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; font-weight: 600; }
+    .nav-links a { text-decoration: none; color: var(--muted); }
+    .nav-links a:hover { color: var(--green); }
+    @media (max-width: 640px) { .nav-links { display: none; } }
+
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 20px; }
+    section { margin-bottom: 56px; }
+
+    /* Reveal animation */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Hero */
+    .pill {
+      display: inline-block;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border: 1px solid var(--green-border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); line-height: 1.12; margin: 0 0 14px; color: var(--ink); }
+    h1 span.highlight { color: var(--green); }
+    .lead { font-size: 1.02rem; color: var(--muted); max-width: 620px; margin: 0 0 22px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .btn-primary {
+      background: var(--green); color: #fff; text-decoration: none;
+      padding: 13px 20px; border-radius: 10px; font-weight: 700; font-size: 0.95rem;
+      border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary:hover { background: var(--green-dark); }
+    .btn-secondary {
+      background: #fff; color: var(--ink); text-decoration: none;
+      padding: 13px 20px; border-radius: 10px; font-weight: 700; font-size: 0.95rem;
+      border: 1px solid var(--border); cursor: pointer;
+    }
+    .btn-secondary:hover { border-color: var(--green); color: var(--green); }
+
+    .perks { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 10px; }
+    .perks li { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 0.95rem; }
+    .dot-green { width: 10px; height: 10px; border-radius: 999px; background: var(--green); flex: 0 0 auto; }
+    .dot-red { width: 10px; height: 10px; border-radius: 999px; background: var(--red); flex: 0 0 auto; }
+
+    /* Phone mock with tracking & mobile money */
+    .showcase-card {
+      background: var(--card);
+      border: 1px solid #e5e7eb;
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 12px 30px rgba(17, 19, 21, 0.06);
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+    .phone {
+      width: 290px;
+      background: #111315;
+      border-radius: 34px;
+      padding: 12px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.22);
+    }
+    .phone-screen {
+      background: #f8fafc;
+      border-radius: 24px;
+      overflow: hidden;
+      padding: 14px;
+    }
+    .map-box {
+      height: 170px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #dcfce7 0%, #e2e8f0 55%, #fef2f2 100%);
+      border: 1px solid #cbd5e1;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .route-pill {
+      align-self: flex-start;
+      background: #111315;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .route-status {
+      background: #fff;
+      border-left: 4px solid var(--green);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .float-badge {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    }
+    .float-badge.track { border-color: var(--green-border); color: var(--green-dark); }
+    .float-badge.momo { border-color: var(--red-border); color: var(--red-dark); }
+
+    /* Cards grid */
+    .section-tag {
+      display: inline-block;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 10px;
+    }
+    h2 { font-size: clamp(1.5rem, 3.6vw, 2.1rem); margin: 0 0 10px; line-height: 1.2; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
+    @media (max-width: 820px) { .grid-3 { grid-template-columns: 1fr; } }
+    .info-card {
+      background: var(--card);
+      border: 1px solid #e5e7eb;
+      border-top: 4px solid var(--green);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .num { color: var(--red); font-weight: 800; font-size: 0.9rem; margin-bottom: 6px; }
+    .info-card h3 { margin: 0 0 8px; font-size: 1.1rem; }
+    .info-card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+
+    /* Horizontal swipe carousel */
+    .carousel {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 12px;
+      margin-top: 18px;
+    }
+    .slide {
+      flex: 0 0 260px;
+      scroll-snap-align: start;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 12px 28px rgba(17, 19, 21, 0.08);
-    }
-    .hero {
-      background: #111315;
-      color: #ffffff;
-      padding: 22px 24px;
-      border-bottom: 4px solid var(--green);
-    }
-    .badge {
-      display: inline-block;
-      background: var(--red);
-      color: #ffffff;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-    h1 { margin: 0 0 6px; font-size: 1.55rem; color: #ffffff; }
-    p.sub { margin: 0; color: #d1d5db; font-size: 0.94rem; }
-    .form-body { padding: 22px 24px 26px; background: var(--card); }
-    .step-box {
-      background: var(--soft);
-      border: 1px solid #e5e7eb;
-      border-left: 4px solid var(--green);
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 16px;
-    }
-    .step-title {
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--green);
-      margin-bottom: 10px;
-      letter-spacing: 0.03em;
-    }
-    .group { margin-bottom: 14px; }
-    .group:last-child { margin-bottom: 0; }
-    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; color: var(--ink); }
-    input, select {
-      width: 100%;
-      padding: 11px 12px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      font-size: 0.95rem;
-      background: #ffffff;
-      color: var(--ink);
-    }
-    input:focus, select:focus {
-      outline: none;
-      border-color: var(--green);
-      box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.15);
-    }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
-    .pivots {
-      margin-top: 10px;
-      padding: 12px 14px;
-      background: var(--green-soft);
-      border: 1px solid var(--green-border);
-      border-radius: 10px;
-      display: none;
-    }
-    .pivots.active { display: block; }
-    .pivots strong { display: block; margin-bottom: 6px; color: var(--green-dark); font-size: 0.9rem; }
-    .radio-item { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-weight: 500; font-size: 0.9rem; cursor: pointer; }
-    .radio-item input { width: auto; box-shadow: none; accent-color: var(--green); }
-    .check-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 6px;
-      padding: 12px 14px;
-      background: var(--red-soft);
-      border: 1px solid var(--red-border);
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: #991b1b;
-      cursor: pointer;
-    }
-    .check-item input { width: auto; box-shadow: none; accent-color: var(--red); }
-    .summary {
-      margin-top: 18px;
       padding: 18px;
-      border-radius: 14px;
-      background: #111315;
-      color: #ffffff;
-      border: 1px solid #27272a;
     }
-    .price { font-size: 1.8rem; font-weight: 800; color: #ef4444; margin: 4px 0; }
-    .detail { font-size: 0.86rem; color: #e5e7eb; }
-    .btn {
-      margin-top: 16px;
-      width: 100%;
-      padding: 14px;
-      border: 0;
-      border-radius: 12px;
-      background: var(--green);
-      color: #ffffff;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(22, 101, 52, 0.25);
+    .slide-step { font-weight: 800; color: var(--green); font-size: 0.85rem; }
+    .slide h4 { margin: 6px 0 8px; font-size: 1.05rem; }
+    .slide p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+    /* Calculator & Contact */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 10px 24px rgba(17, 19, 21, 0.05);
     }
-    .btn:hover { background: var(--green-dark); }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
+    .group { margin-bottom: 14px; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; }
+    input, select, textarea {
+      width: 100%; padding: 11px 12px; border: 1px solid var(--border);
+      border-radius: 10px; font-size: 0.95rem; background: #fff; color: var(--ink);
+    }
+    .pivots { margin-top: 10px; padding: 12px; background: var(--green-soft); border: 1px solid var(--green-border); border-radius: 10px; display: none; }
+    .pivots.active { display: block; }
+    .radio-item { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-size: 0.9rem; }
+    .radio-item input { width: auto; accent-color: var(--green); }
+    .check-item {
+      display: flex; align-items: center; gap: 8px; padding: 12px;
+      background: var(--red-soft); border: 1px solid var(--red-border);
+      border-radius: 10px; color: var(--red-dark); font-weight: 600; font-size: 0.9rem;
+    }
+    .check-item input { width: auto; accent-color: var(--red); }
+    .price-box {
+      margin-top: 16px; padding: 18px; border-radius: 14px;
+      background: var(--ink); color: #fff; border-left: 5px solid var(--green);
+    }
+    .price-val { font-size: 1.7rem; font-weight: 800; color: #ef4444; }
+
+    /* Green banner */
+    .green-banner {
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 28px 24px;
+      text-align: center;
+    }
+    .green-banner h2 { color: #fff; }
+    .green-banner p { color: #dcfce7; max-width: 560px; margin: 0 auto 18px; }
+    .btn-white {
+      background: #fff; color: var(--green-dark); padding: 13px 22px;
+      border-radius: 10px; font-weight: 800; text-decoration: none; display: inline-block;
+    }
+
+    footer {
+      background: var(--ink); color: #d1d5db; padding: 32px 20px; margin-top: 40px; font-size: 0.9rem;
+    }
+    .footer-inner { max-width: 1040px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="hero">
-      <span class="badge">WAMEI · Pointe-Noire</span>
-      <h1>Commander un livreur</h1>
-      <p class="sub">Estimation rapide par quartiers et points repères, validation en 1 clic sur WhatsApp.</p>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="#">
+        <span class="brand-mark">W</span>
+        <span>WAMEI</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#societe">WAMEI</a>
+        <a href="#parcours">Parcours</a>
+        <a href="#commander">Commander</a>
+        <a href="#contact">Contact WhatsApp</a>
+      </nav>
     </div>
+  </header>
 
-    <form id="orderForm" class="form-body">
-      <div class="step-box">
-        <div class="step-title">1. Vos informations</div>
-        <div class="row">
-          <div>
-            <label for="clientName">Nom & Prénom *</label>
-            <input id="clientName" type="text" required placeholder="Ex. Jean Mavoungou" />
+  <main class="wrap">
+    <!-- Hero -->
+    <section class="reveal">
+      <div class="pill">Pointe-Noire · République du Congo</div>
+      <h1>La livraison rapide, <span class="highlight">simple et directe</span> à Pointe-Noire</h1>
+      <p class="lead">
+        WAMEI relie vos commandes aux livreurs sur le terrain à Pointe-Noire — repas, boutiques, courses et colis — avec calcul clair et confirmation rapide sur WhatsApp.
+      </p>
+      <div class="cta-row">
+        <a class="btn-primary" href="#commander">Commander un livreur →</a>
+        <a class="btn-secondary" href="#contact">Nous contacter</a>
+      </div>
+
+      <ul class="perks">
+        <li><span class="dot-green"></span> Restaurants, boutiques, tailleurs et courses quotidiennes</li>
+        <li><span class="dot-red"></span> Paiement espèces ou Mobile Money à la livraison</li>
+        <li><span class="dot-green"></span> Livraison à moto dans les quartiers de Pointe-Noire</li>
+      </ul>
+
+      <div class="showcase-card">
+        <div class="float-badge track">● Suivi de la course en direct sur WhatsApp</div>
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="map-box">
+              <span class="route-pill">Course WAMEI · Pointe-Noire</span>
+              <div class="route-status">Livreur en route · Repère et tarif confirmés</div>
+            </div>
+            <div style="font-size:0.82rem; font-weight:700; color:#111315;">Statut : Prise en charge & livraison</div>
+            <div style="font-size:0.76rem; color:#4b5563;">Même quartier à 1 000 XAF · Majoration nuit après 18h30</div>
           </div>
-          <div>
-            <label for="clientPhone">Numéro WhatsApp *</label>
-            <input id="clientPhone" type="tel" required placeholder="Ex. +242 06 XXX XX XX" />
-          </div>
+        </div>
+        <div class="float-badge momo">● Mobile Money & Espèces</div>
+      </div>
+    </section>
+
+    <!-- 3 acteurs -->
+    <section id="societe" class="reveal">
+      <span class="section-tag">WAMEI sur le terrain</span>
+      <h2>Un service clair pour chaque acteur</h2>
+      <p class="lead">Une organisation simple pensée pour la réalité des quartiers et des arrêts connus à Pointe-Noire.</p>
+      <div class="grid-3">
+        <div class="info-card">
+          <div class="num">01</div>
+          <h3>Clients</h3>
+          <p>Estimez le tarif en quelques secondes avec vos repères et validez votre commande directement sur WhatsApp.</p>
+        </div>
+        <div class="info-card">
+          <div class="num">02</div>
+          <h3>Livreurs WAMEI</h3>
+          <p>Récupèrent le colis au point indiqué et livrent jusqu'au repère du destinataire dans toute la ville.</p>
+        </div>
+        <div class="info-card">
+          <div class="num">03</div>
+          <h3>Partenaires locaux</h3>
+          <p>Restaurants, commerces et vendeurs s'appuient sur WAMEI pour expédier leurs commandes sans lourdeur.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Carrousel horizontal -->
+    <section id="parcours" class="reveal">
+      <span class="section-tag">Parcours WAMEI</span>
+      <h2>Faites glisser pour voir chaque étape</h2>
+      <p class="lead">Un fonctionnement direct, sans installation d'application obligatoire.</p>
+
+      <div class="carousel">
+        <div class="slide">
+          <div class="slide-step">ÉTAPE 01</div>
+          <h4>Récupération & repère</h4>
+          <p>Choisissez la zone de retrait (Grand Marché ou quartier) et précisez l'arrêt connu.</p>
+        </div>
+        <div class="slide">
+          <div class="slide-step">ÉTAPE 02</div>
+          <h4>Livraison & points pivots</h4>
+          <p>Sélectionnez le quartier de dépôt et précisez avant/après sur Siafoumou, Tchimbamba/Ngoyo ou Mpita.</p>
+        </div>
+        <div class="slide">
+          <div class="slide-step">ÉTAPE 03</div>
+          <h4>Tarif automatique</h4>
+          <p>Le prix s'ajuste selon la zone, la règle du même quartier (1 000 XAF) et l'heure après 18h30.</p>
+        </div>
+        <div class="slide">
+          <div class="slide-step">ÉTAPE 04</div>
+          <h4>Envoi WhatsApp</h4>
+          <p>La fiche complète part en un clic vers l'équipe WAMEI pour le suivi de la course.</p>
+        </div>
+        <div class="slide">
+          <div class="slide-step">ÉTAPE 05</div>
+          <h4>Paiement & notation</h4>
+          <p>Réglez en espèces ou Mobile Money à la livraison et partagez votre note après la course.</p>
         </div>
       </div>
 
-      <div class="step-box">
-        <div class="step-title">2. Point de récupération</div>
-        <div class="group">
-          <label for="pickupZone">Zone de récupération *</label>
-          <select id="pickupZone">
-            <optgroup label="Base (0 XAF de récup.)">
-              <option value="0" data-key="grand_marche" data-label="Grand Marché (Base)" selected>Grand Marché (Base)</option>
-            </optgroup>
-
-            <optgroup label="Zone 1 — Supplément +500 XAF (ordre A-Z)">
-              <option value="500" data-key="avenue_revolution" data-label="Avenue de la Révolution">Avenue de la Révolution</option>
-              <option value="500" data-key="base_industrielle" data-label="Base industrielle">Base industrielle</option>
-              <option value="500" data-key="centre_ville" data-label="Centre-ville">Centre-ville</option>
-              <option value="500" data-key="fouks" data-label="Fouks">Fouks</option>
-              <option value="500" data-key="kam_4" data-label="Kam 4">Kam 4</option>
-              <option value="500" data-key="la_base" data-label="La Base">La Base</option>
-              <option value="500" data-key="loandjili" data-label="Loandjili">Loandjili</option>
-              <option value="500" data-key="loandjili_faubourg" data-label="Loandjili Faubourg">Loandjili Faubourg</option>
-              <option value="500" data-key="makayabou" data-label="Makayabou">Makayabou</option>
-              <option value="500" data-key="marche_plateau" data-label="Marché Plateau">Marché Plateau</option>
-              <option value="500" data-key="matende" data-label="Matendé">Matendé</option>
-              <option value="500" data-key="mbota_rock" data-label="Mbota Rock">Mbota Rock</option>
-              <option value="500" data-key="mvou_mvou" data-label="Mvou-Mvou">Mvou-Mvou</option>
-              <option value="500" data-key="och" data-label="OCH">OCH</option>
-              <option value="500" data-key="roy" data-label="Roy">Roy</option>
-              <option value="500" data-key="socoprise" data-label="Socoprise">Socoprise</option>
-              <option value="500" data-key="songolo" data-label="Songolo">Songolo</option>
-              <option value="500" data-key="tie_tie" data-label="Tié-Tié">Tié-Tié</option>
-              <option value="500" data-key="warf" data-label="Warf">Warf</option>
-            </optgroup>
-
-            <optgroup label="Zone 2 — Supplément +1 000 XAF (ordre A-Z)">
-              <option value="1000" data-key="fond_tie_tie" data-label="Fond Tié-Tié">Fond Tié-Tié</option>
-              <option value="1000" data-key="mont_kamba" data-label="Mont Kamba">Mont Kamba</option>
-              <option value="1000" data-key="mpaka" data-label="Mpaka">Mpaka</option>
-              <option value="1000" data-key="nkouinkou" data-label="Nkouinkou">Nkouinkou</option>
-              <option value="1000" data-key="raffinerie" data-label="Raffinerie">Raffinerie</option>
-              <option value="1000" data-key="tchiali" data-label="Tchiali">Tchiali</option>
-              <option value="1000" data-key="tchystere" data-label="Tchystère">Tchystère</option>
-              <option value="1000" data-key="voungou" data-label="Voungou">Voungou</option>
-            </optgroup>
-
-            <optgroup label="Axes avec points pivots (ordre A-Z)">
-              <option value="pivot_pickup_mpita" data-key="mpita" data-label="Mpita">Mpita (avec précision)</option>
-              <option value="pivot_pickup_siafoumou" data-key="siafoumou" data-label="Siafoumou">Siafoumou (avant / après Le Lac)</option>
-              <option value="pivot_pickup_tchimbamba" data-key="tchimbamba_ngoyo" data-label="Tchimbamba / Ngoyo">Tchimbamba / Ngoyo (avant / après Deux Poteaux)</option>
-            </optgroup>
-          </select>
-
-          <div id="pivot_pickup_mpita" class="pivots">
-            <strong>Précision récupération Mpita :</strong>
-            <label class="radio-item"><input type="radio" name="pickupMpitaOpt" value="500" data-text="Mpita classique" checked /> Mpita classique (+500 XAF)</label>
-            <label class="radio-item"><input type="radio" name="pickupMpitaOpt" value="1000" data-text="Mpita vers Alexis Ndinga" /> Mpita vers Alexis Ndinga (+1 000 XAF)</label>
-          </div>
-
-          <div id="pivot_pickup_siafoumou" class="pivots">
-            <strong>Précision récupération Siafoumou :</strong>
-            <label class="radio-item"><input type="radio" name="pickupSiafoumouOpt" value="1000" data-text="Avant ou jusqu'à l'arrêt Le Lac" checked /> Avant ou jusqu'à l'arrêt Le Lac (+1 000 XAF)</label>
-            <label class="radio-item"><input type="radio" name="pickupSiafoumouOpt" value="1000" data-text="Après Le Lac / Mongopoukou jusqu'à la Commune" /> Après Le Lac / Mongopoukou jusqu'à la Commune (+1 000 XAF)</label>
-            <label class="radio-item"><input type="radio" name="pickupSiafoumouOpt" value="1500" data-text="Au-delà de la Commune vers Panneau 50" /> Au-delà de la Commune vers Panneau 50 (+1 500 XAF)</label>
-          </div>
-
-          <div id="pivot_pickup_tchimbamba" class="pivots">
-            <strong>Précision récupération Tchimbamba / Ngoyo :</strong>
-            <label class="radio-item"><input type="radio" name="pickupTchimbambaOpt" value="500" data-text="Tchimbamba avant Deux Poteaux" checked /> Tchimbamba avant Deux Poteaux (+500 XAF)</label>
-            <label class="radio-item"><input type="radio" name="pickupTchimbambaOpt" value="1000" data-text="Après Deux Poteaux jusqu'à Mayinga" /> Après Deux Poteaux jusqu'à Mayinga (+1 000 XAF)</label>
-            <label class="radio-item"><input type="radio" name="pickupTchimbambaOpt" value="1000" data-text="Au-delà de Mayinga" /> Au-delà de Mayinga (+1 000 XAF)</label>
-          </div>
+      <div class="grid-3">
+        <div class="info-card">
+          <h3>Suivi de la course</h3>
+          <p>Suivez l'avancement de votre prise en charge jusqu'à la remise du colis.</p>
         </div>
-
-        <div class="group">
-          <label for="pickupLandmark">Arrêt connu / Repère de récupération *</label>
-          <input id="pickupLandmark" type="text" required placeholder="Ex. Entrée Grand Marché, boutique..." />
+        <div class="info-card">
+          <h3>Paiement à la livraison</h3>
+          <p>En espèces ou via Mobile Money selon ce qui vous arrange.</p>
+        </div>
+        <div class="info-card">
+          <h3>Notation client</h3>
+          <p>Notez votre livraison pour maintenir un service rapide et fiable à Pointe-Noire.</p>
         </div>
       </div>
+    </section>
 
-      <div class="step-box">
-        <div class="step-title">3. Point de livraison</div>
-        <div class="group">
-          <label for="dropoffZone">Quartier de livraison *</label>
-          <select id="dropoffZone">
-            <optgroup label="Livraison 1 500 XAF (ordre A-Z)">
-              <option value="1500" data-key="avenue_revolution" data-label="Avenue de la Révolution">Avenue de la Révolution</option>
-              <option value="1500" data-key="base_industrielle" data-label="Base industrielle">Base industrielle</option>
-              <option value="1500" data-key="centre_ville" data-label="Centre-ville">Centre-ville</option>
-              <option value="1500" data-key="fouks" data-label="Fouks">Fouks</option>
-              <option value="1500" data-key="kam_4" data-label="Kam 4">Kam 4</option>
-              <option value="1500" data-key="la_base" data-label="La Base">La Base</option>
-              <option value="1500" data-key="loandjili" data-label="Loandjili">Loandjili</option>
-              <option value="1500" data-key="loandjili_faubourg" data-label="Loandjili Faubourg">Loandjili Faubourg</option>
-              <option value="1500" data-key="makayabou" data-label="Makayabou">Makayabou</option>
-              <option value="1500" data-key="marche_plateau" data-label="Marché Plateau">Marché Plateau</option>
-              <option value="1500" data-key="matende" data-label="Matendé">Matendé</option>
-              <option value="1500" data-key="mbota_rock" data-label="Mbota Rock">Mbota Rock</option>
-              <option value="1500" data-key="mvou_mvou" data-label="Mvou-Mvou">Mvou-Mvou</option>
-              <option value="1500" data-key="och" data-label="OCH">OCH</option>
-              <option value="1500" data-key="roy" data-label="Roy">Roy</option>
-              <option value="1500" data-key="socoprise" data-label="Socoprise">Socoprise</option>
-              <option value="1500" data-key="songolo" data-label="Songolo">Songolo</option>
-              <option value="1500" data-key="tie_tie" data-label="Tié-Tié" selected>Tié-Tié</option>
-              <option value="1500" data-key="warf" data-label="Warf">Warf</option>
-            </optgroup>
-
-            <optgroup label="Livraison 2 000 XAF (ordre A-Z)">
-              <option value="2000" data-key="fond_tie_tie" data-label="Fond Tié-Tié">Fond Tié-Tié</option>
-              <option value="2000" data-key="mont_kamba" data-label="Mont Kamba">Mont Kamba</option>
-              <option value="2000" data-key="nkouinkou" data-label="Nkouinkou">Nkouinkou</option>
-              <option value="2000" data-key="raffinerie" data-label="Raffinerie">Raffinerie</option>
-              <option value="2000" data-key="tchiali" data-label="Tchiali">Tchiali</option>
-              <option value="2000" data-key="voungou" data-label="Voungou">Voungou</option>
-            </optgroup>
-
-            <optgroup label="Livraison 2 500 XAF (ordre A-Z)">
-              <option value="2500" data-key="mpaka" data-label="Mpaka">Mpaka</option>
-              <option value="2500" data-key="tchystere" data-label="Tchystère">Tchystère</option>
-            </optgroup>
-
-            <optgroup label="Axes avec points pivots (ordre A-Z)">
-              <option value="pivot_mpita" data-key="mpita" data-label="Mpita">Mpita (avec précision)</option>
-              <option value="pivot_siafoumou" data-key="siafoumou" data-label="Siafoumou">Siafoumou (avant / après Le Lac)</option>
-              <option value="pivot_tchimbamba" data-key="tchimbamba_ngoyo" data-label="Tchimbamba / Ngoyo">Tchimbamba / Ngoyo (avant / après Deux Poteaux)</option>
-            </optgroup>
-          </select>
-
-          <div id="pivot_mpita" class="pivots">
-            <strong>Précision Mpita :</strong>
-            <label class="radio-item"><input type="radio" name="mpitaOpt" value="1500" data-text="Mpita classique" checked /> Mpita classique (1 500 XAF)</label>
-            <label class="radio-item"><input type="radio" name="mpitaOpt" value="2000" data-text="Mpita vers Alexis Ndinga" /> Mpita vers Alexis Ndinga (2 000 XAF)</label>
+    <!-- Calculateur de commande -->
+    <section id="commander" class="reveal">
+      <span class="section-tag">Simulateur de commande</span>
+      <h2>Estimez et commandez votre livreur</h2>
+      <div class="panel">
+        <form id="orderForm">
+          <div class="row group">
+            <div>
+              <label for="clientName">Nom & Prénom *</label>
+              <input id="clientName" type="text" required placeholder="Ex. Jean Mavoungou" />
+            </div>
+            <div>
+              <label for="clientPhone">Numéro WhatsApp *</label>
+              <input id="clientPhone" type="tel" required placeholder="Ex. +242 06 XXX XX XX" />
+            </div>
           </div>
 
-          <div id="pivot_siafoumou" class="pivots">
-            <strong>Précision Siafoumou :</strong>
-            <label class="radio-item"><input type="radio" name="siafoumouOpt" value="2000" data-text="Avant ou jusqu'à l'arrêt Le Lac" checked /> Avant ou jusqu'à l'arrêt Le Lac (2 000 XAF)</label>
-            <label class="radio-item"><input type="radio" name="siafoumouOpt" value="2500" data-text="Après Le Lac / Mongopoukou jusqu'à la Commune" /> Après Le Lac / Mongopoukou jusqu'à la Commune (2 500 XAF)</label>
-            <label class="radio-item"><input type="radio" name="siafoumouOpt" value="3000" data-text="Au-delà de la Commune vers Panneau 50" /> Au-delà de la Commune vers Panneau 50 (3 000 XAF)</label>
+          <div class="group">
+            <label for="pickupZone">Zone de récupération *</label>
+            <select id="pickupZone">
+              <optgroup label="Base (0 XAF de récup.)">
+                <option value="0" data-key="grand_marche" data-label="Grand Marché (Base)" selected>Grand Marché (Base)</option>
+              </optgroup>
+              <optgroup label="Zone 1 — Supplément +500 XAF (ordre A-Z)">
+                <option value="500" data-key="avenue_revolution" data-label="Avenue de la Révolution">Avenue de la Révolution</option>
+                <option value="500" data-key="base_industrielle" data-label="Base industrielle">Base industrielle</option>
+                <option value="500" data-key="centre_ville" data-label="Centre-ville">Centre-ville</option>
+                <option value="500" data-key="fouks" data-label="Fouks">Fouks</option>
+                <option value="500" data-key="kam_4" data-label="Kam 4">Kam 4</option>
+                <option value="500" data-key="la_base" data-label="La Base">La Base</option>
+                <option value="500" data-key="loandjili" data-label="Loandjili">Loandjili</option>
+                <option value="500" data-key="loandjili_faubourg" data-label="Loandjili Faubourg">Loandjili Faubourg</option>
+                <option value="500" data-key="makayabou" data-label="Makayabou">Makayabou</option>
+                <option value="500" data-key="marche_plateau" data-label="Marché Plateau">Marché Plateau</option>
+                <option value="500" data-key="matende" data-label="Matendé">Matendé</option>
+                <option value="500" data-key="mbota_rock" data-label="Mbota Rock">Mbota Rock</option>
+                <option value="500" data-key="mvou_mvou" data-label="Mvou-Mvou">Mvou-Mvou</option>
+                <option value="500" data-key="och" data-label="OCH">OCH</option>
+                <option value="500" data-key="roy" data-label="Roy">Roy</option>
+                <option value="500" data-key="socoprise" data-label="Socoprise">Socoprise</option>
+                <option value="500" data-key="songolo" data-label="Songolo">Songolo</option>
+                <option value="500" data-key="tie_tie" data-label="Tié-Tié">Tié-Tié</option>
+                <option value="500" data-key="warf" data-label="Warf">Warf</option>
+              </optgroup>
+              <optgroup label="Zone 2 — Supplément +1 000 XAF (ordre A-Z)">
+                <option value="1000" data-key="fond_tie_tie" data-label="Fond Tié-Tié">Fond Tié-Tié</option>
+                <option value="1000" data-key="mont_kamba" data-label="Mont Kamba">Mont Kamba</option>
+                <option value="1000" data-key="mpaka" data-label="Mpaka">Mpaka</option>
+                <option value="1000" data-key="nkouinkou" data-label="Nkouinkou">Nkouinkou</option>
+                <option value="1000" data-key="raffinerie" data-label="Raffinerie">Raffinerie</option>
+                <option value="1000" data-key="tchiali" data-label="Tchiali">Tchiali</option>
+                <option value="1000" data-key="tchystere" data-label="Tchystère">Tchystère</option>
+                <option value="1000" data-key="voungou" data-label="Voungou">Voungou</option>
+              </optgroup>
+              <optgroup label="Axes avec points pivots (ordre A-Z)">
+                <option value="pivot_pickup_mpita" data-key="mpita" data-label="Mpita">Mpita (avec précision)</option>
+                <option value="pivot_pickup_siafoumou" data-key="siafoumou" data-label="Siafoumou">Siafoumou (avant / après Le Lac)</option>
+                <option value="pivot_pickup_tchimbamba" data-key="tchimbamba_ngoyo" data-label="Tchimbamba / Ngoyo">Tchimbamba / Ngoyo (avant / après Deux Poteaux)</option>
+              </optgroup>
+            </select>
+
+            <div id="pivot_pickup_mpita" class="pivots">
+              <strong>Précision récupération Mpita :</strong>
+              <label class="radio-item"><input type="radio" name="pickupMpitaOpt" value="500" data-text="Mpita classique" checked /> Mpita classique (+500 XAF)</label>
+              <label class="radio-item"><input type="radio" name="pickupMpitaOpt" value="1000" data-text="Mpita vers Alexis Ndinga" /> Mpita vers Alexis Ndinga (+1 000 XAF)</label>
+            </div>
+            <div id="pivot_pickup_siafoumou" class="pivots">
+              <strong>Précision récupération Siafoumou :</strong>
+              <label class="radio-item"><input type="radio" name="pickupSiafoumouOpt" value="1000" data-text="Avant ou jusqu'à l'arrêt Le Lac" checked /> Avant ou jusqu'à l'arrêt Le Lac (+1 000 XAF)</label>
+              <label class="radio-item"><input type="radio" name="pickupSiafoumouOpt" value="1000" data-text="Après Le Lac / Mongopoukou jusqu'à la Commune" /> Après Le Lac / Mongopoukou jusqu'à la Commune (+1 000 XAF)</label>
+              <label class="radio-item"><input type="radio" name="pickupSiafoumouOpt" value="1500" data-text="Au-delà de la Commune vers Panneau 50" /> Au-delà de la Commune vers Panneau 50 (+1 500 XAF)</label>
+            </div>
+            <div id="pivot_pickup_tchimbamba" class="pivots">
+              <strong>Précision récupération Tchimbamba / Ngoyo :</strong>
+              <label class="radio-item"><input type="radio" name="pickupTchimbambaOpt" value="500" data-text="Tchimbamba avant Deux Poteaux" checked /> Tchimbamba avant Deux Poteaux (+500 XAF)</label>
+              <label class="radio-item"><input type="radio" name="pickupTchimbambaOpt" value="1000" data-text="Après Deux Poteaux jusqu'à Mayinga" /> Après Deux Poteaux jusqu'à Mayinga (+1 000 XAF)</label>
+              <label class="radio-item"><input type="radio" name="pickupTchimbambaOpt" value="1000" data-text="Au-delà de Mayinga" /> Au-delà de Mayinga (+1 000 XAF)</label>
+            </div>
           </div>
 
-          <div id="pivot_tchimbamba" class="pivots">
-            <strong>Précision Tchimbamba / Ngoyo :</strong>
-            <label class="radio-item"><input type="radio" name="tchimbambaOpt" value="1500" data-text="Tchimbamba avant Deux Poteaux" checked /> Tchimbamba avant Deux Poteaux (1 500 XAF)</label>
-            <label class="radio-item"><input type="radio" name="tchimbambaOpt" value="2000" data-text="Après Deux Poteaux jusqu'à Mayinga" /> Après Deux Poteaux jusqu'à Mayinga (2 000 XAF)</label>
-            <label class="radio-item"><input type="radio" name="tchimbambaOpt" value="2500" data-text="Au-delà de Mayinga" /> Au-delà de Mayinga (2 500 XAF)</label>
+          <div class="group">
+            <label for="pickupLandmark">Arrêt connu / Repère de récupération *</label>
+            <input id="pickupLandmark" type="text" required placeholder="Ex. Entrée Grand Marché, boutique..." />
           </div>
-        </div>
 
-        <div class="group">
-          <label for="dropoffLandmark">Arrêt connu / Repère de livraison *</label>
-          <input id="dropoffLandmark" type="text" required placeholder="Ex. Mayinga, Cowbel, Pharmacie, Station..." />
-        </div>
+          <div class="group">
+            <label for="dropoffZone">Quartier de livraison *</label>
+            <select id="dropoffZone">
+              <optgroup label="Livraison 1 500 XAF (ordre A-Z)">
+                <option value="1500" data-key="avenue_revolution" data-label="Avenue de la Révolution">Avenue de la Révolution</option>
+                <option value="1500" data-key="base_industrielle" data-label="Base industrielle">Base industrielle</option>
+                <option value="1500" data-key="centre_ville" data-label="Centre-ville">Centre-ville</option>
+                <option value="1500" data-key="fouks" data-label="Fouks">Fouks</option>
+                <option value="1500" data-key="kam_4" data-label="Kam 4">Kam 4</option>
+                <option value="1500" data-key="la_base" data-label="La Base">La Base</option>
+                <option value="1500" data-key="loandjili" data-label="Loandjili">Loandjili</option>
+                <option value="1500" data-key="loandjili_faubourg" data-label="Loandjili Faubourg">Loandjili Faubourg</option>
+                <option value="1500" data-key="makayabou" data-label="Makayabou">Makayabou</option>
+                <option value="1500" data-key="marche_plateau" data-label="Marché Plateau">Marché Plateau</option>
+                <option value="1500" data-key="matende" data-label="Matendé">Matendé</option>
+                <option value="1500" data-key="mbota_rock" data-label="Mbota Rock">Mbota Rock</option>
+                <option value="1500" data-key="mvou_mvou" data-label="Mvou-Mvou">Mvou-Mvou</option>
+                <option value="1500" data-key="och" data-label="OCH">OCH</option>
+                <option value="1500" data-key="roy" data-label="Roy">Roy</option>
+                <option value="1500" data-key="socoprise" data-label="Socoprise">Socoprise</option>
+                <option value="1500" data-key="songolo" data-label="Songolo">Songolo</option>
+                <option value="1500" data-key="tie_tie" data-label="Tié-Tié" selected>Tié-Tié</option>
+                <option value="1500" data-key="warf" data-label="Warf">Warf</option>
+              </optgroup>
+              <optgroup label="Livraison 2 000 XAF (ordre A-Z)">
+                <option value="2000" data-key="fond_tie_tie" data-label="Fond Tié-Tié">Fond Tié-Tié</option>
+                <option value="2000" data-key="mont_kamba" data-label="Mont Kamba">Mont Kamba</option>
+                <option value="2000" data-key="nkouinkou" data-label="Nkouinkou">Nkouinkou</option>
+                <option value="2000" data-key="raffinerie" data-label="Raffinerie">Raffinerie</option>
+                <option value="2000" data-key="tchiali" data-label="Tchiali">Tchiali</option>
+                <option value="2000" data-key="voungou" data-label="Voungou">Voungou</option>
+              </optgroup>
+              <optgroup label="Livraison 2 500 XAF (ordre A-Z)">
+                <option value="2500" data-key="mpaka" data-label="Mpaka">Mpaka</option>
+                <option value="2500" data-key="tchystere" data-label="Tchystère">Tchystère</option>
+              </optgroup>
+              <optgroup label="Axes avec points pivots (ordre A-Z)">
+                <option value="pivot_mpita" data-key="mpita" data-label="Mpita">Mpita (avec précision)</option>
+                <option value="pivot_siafoumou" data-key="siafoumou" data-label="Siafoumou">Siafoumou (avant / après Le Lac)</option>
+                <option value="pivot_tchimbamba" data-key="tchimbamba_ngoyo" data-label="Tchimbamba / Ngoyo">Tchimbamba / Ngoyo (avant / après Deux Poteaux)</option>
+              </optgroup>
+            </select>
+
+            <div id="pivot_mpita" class="pivots">
+              <strong>Précision Mpita :</strong>
+              <label class="radio-item"><input type="radio" name="mpitaOpt" value="1500" data-text="Mpita classique" checked /> Mpita classique (1 500 XAF)</label>
+              <label class="radio-item"><input type="radio" name="mpitaOpt" value="2000" data-text="Mpita vers Alexis Ndinga" /> Mpita vers Alexis Ndinga (2 000 XAF)</label>
+            </div>
+            <div id="pivot_siafoumou" class="pivots">
+              <strong>Précision Siafoumou :</strong>
+              <label class="radio-item"><input type="radio" name="siafoumouOpt" value="2000" data-text="Avant ou jusqu'à l'arrêt Le Lac" checked /> Avant ou jusqu'à l'arrêt Le Lac (2 000 XAF)</label>
+              <label class="radio-item"><input type="radio" name="siafoumouOpt" value="2500" data-text="Après Le Lac / Mongopoukou jusqu'à la Commune" /> Après Le Lac / Mongopoukou jusqu'à la Commune (2 500 XAF)</label>
+              <label class="radio-item"><input type="radio" name="siafoumouOpt" value="3000" data-text="Au-delà de la Commune vers Panneau 50" /> Au-delà de la Commune vers Panneau 50 (3 000 XAF)</label>
+            </div>
+            <div id="pivot_tchimbamba" class="pivots">
+              <strong>Précision Tchimbamba / Ngoyo :</strong>
+              <label class="radio-item"><input type="radio" name="tchimbambaOpt" value="1500" data-text="Tchimbamba avant Deux Poteaux" checked /> Tchimbamba avant Deux Poteaux (1 500 XAF)</label>
+              <label class="radio-item"><input type="radio" name="tchimbambaOpt" value="2000" data-text="Après Deux Poteaux jusqu'à Mayinga" /> Après Deux Poteaux jusqu'à Mayinga (2 000 XAF)</label>
+              <label class="radio-item"><input type="radio" name="tchimbambaOpt" value="2500" data-text="Au-delà de Mayinga" /> Au-delà de Mayinga (2 500 XAF)</label>
+            </div>
+          </div>
+
+          <div class="group">
+            <label for="dropoffLandmark">Arrêt connu / Repère de livraison *</label>
+            <input id="dropoffLandmark" type="text" required placeholder="Ex. Mayinga, Cowbel, Pharmacie, Station..." />
+          </div>
+
+          <label class="check-item">
+            <input id="nightRate" type="checkbox" />
+            Course après 18h30 (+500 XAF — sécurité livreurs de nuit)
+          </label>
+
+          <div class="price-box">
+            <div style="font-size:0.85rem; color:#d1d5db;">Tarif estimé</div>
+            <div id="totalPrice" class="price-val">1 500 XAF</div>
+            <div id="priceBreakdown" style="font-size:0.86rem; color:#e5e7eb;">Livraison : 1 500 XAF · Récupération : 0 XAF</div>
+          </div>
+
+          <button type="submit" class="btn-primary" style="width:100%; justify-content:center; margin-top:16px;">
+            Commander sur WhatsApp
+          </button>
+        </form>
       </div>
+    </section>
 
-      <label class="check-item">
-        <input id="nightRate" type="checkbox" />
-        Course après 18h30 (+500 XAF — sécurité livreurs de nuit)
-      </label>
-
-      <div class="summary">
-        <div class="detail">Tarif estimé</div>
-        <div id="totalPrice" class="price">1 500 XAF</div>
-        <div id="priceBreakdown" class="detail">Livraison : 1 500 XAF · Récupération : 0 XAF</div>
+    <!-- Bandeau vert -->
+    <section class="reveal">
+      <div class="green-banner">
+        <h2>Une question, un partenariat à Pointe-Noire ?</h2>
+        <p>Boutique, restaurant ou besoin régulier de courses : contactez WAMEI directement sur WhatsApp.</p>
+        <a class="btn-white" href="#contact">Écrire sur WhatsApp</a>
       </div>
+    </section>
 
-      <button type="submit" class="btn">Commander sur WhatsApp</button>
-    </form>
-  </div>
+    <!-- Formulaire de contact vers WhatsApp -->
+    <section id="contact" class="reveal">
+      <span class="section-tag">Contact direct</span>
+      <h2>Écrivez-nous sur WhatsApp</h2>
+      <p class="lead">Remplissez vos informations : le message s'ouvre prêt à être envoyé sur WhatsApp.</p>
+
+      <div class="panel">
+        <form id="contactForm">
+          <div class="row group">
+            <div>
+              <label for="contactName">Nom *</label>
+              <input id="contactName" type="text" required placeholder="Votre nom" />
+            </div>
+            <div>
+              <label for="contactEmail">E-mail ou téléphone</label>
+              <input id="contactEmail" type="text" placeholder="exemple@email.com ou +242 06..." />
+            </div>
+          </div>
+          <div class="group">
+            <label for="contactArea">Zone / Quartier</label>
+            <input id="contactArea" type="text" placeholder="Ex. Grand Marché, Tié-Tié, Mpaka..." />
+          </div>
+          <div class="group">
+            <label for="contactMsg">Message *</label>
+            <textarea id="contactMsg" rows="4" required placeholder="Votre question, demande de partenariat ou précision..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%; justify-content:center;">
+            Envoyer sur WhatsApp
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong style="color:#fff; font-size:1.05rem;">WAMEI</strong><br />
+        Livraison rapide à Pointe-Noire · République du Congo
+      </div>
+      <div>
+        <a href="#societe" style="color:#d1d5db; text-decoration:none; margin-right:14px;">WAMEI</a>
+        <a href="#parcours" style="color:#d1d5db; text-decoration:none; margin-right:14px;">Parcours</a>
+        <a href="#commander" style="color:#d1d5db; text-decoration:none; margin-right:14px;">Commander</a>
+        <a href="#contact" style="color:#d1d5db; text-decoration:none;">Contact</a>
+      </div>
+    </div>
+  </footer>
 
   <script>
     const WHATSAPP_NUMBER = "242068373727";
     const SAME_ZONE_DELIVERY_PRICE = 1000;
+
+    // Animation d'apparition fluide au défilement
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    // Calculateur de livraison
     const pickupZoneEl = document.getElementById("pickupZone");
     const dropoffZoneEl = document.getElementById("dropoffZone");
     const nightRateEl = document.getElementById("nightRate");
@@ -341,9 +641,7 @@
     function autoDetectNight() {
       const now = new Date();
       const minutes = now.getHours() * 60 + now.getMinutes();
-      if (minutes >= 18 * 60 + 30) {
-        nightRateEl.checked = true;
-      }
+      if (minutes >= 18 * 60 + 30) nightRateEl.checked = true;
     }
 
     function updatePivotsVisibility() {
@@ -432,8 +730,24 @@
         (isSameZone ? ` (même quartier : livraison ${effectiveDeliveryPrice} XAF + récup. ${pickup.fee} XAF)` : ` (livraison ${effectiveDeliveryPrice} XAF + récup. ${pickup.fee} XAF)`) +
         (nightFee ? ` + majoration nuit ${nightFee} XAF` : "");
 
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-      window.open(url, "_blank", "noopener,noreferrer");
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    });
+
+    document.getElementById("contactForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("contactName").value.trim();
+      const email = document.getElementById("contactEmail").value.trim();
+      const area = document.getElementById("contactArea").value.trim();
+      const message = document.getElementById("contactMsg").value.trim();
+
+      const msg =
+        `*CONTACT SITE WAMEI*\n` +
+        `• *Nom :* ${name}\n` +
+        (email ? `• *Contact :* ${email}\n` : "") +
+        (area ? `• *Zone :* ${area}\n` : "") +
+        `• *Message :* ${message}`;
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
     });
 
     [pickupZoneEl, dropoffZoneEl, nightRateEl, ...document.querySelectorAll('input[type="radio"]')].forEach(el => {
