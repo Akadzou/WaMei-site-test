@@ -72,7 +72,7 @@
     .card.alt { border-top-color: var(--red); }
     .thumb {
       width: 100%;
-      height: 180px;
+      height: 190px;
       border-radius: 12px;
       background: #ffffff;
       border: 1px solid #e5e7eb;
@@ -80,15 +80,17 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      font-size: 0.85rem;
-      color: var(--muted);
-      text-align: center;
-      padding: 10px;
+      gap: 6px;
+      padding: 6px;
     }
     .thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      border-radius: 8px;
+    }
+    .thumb.dual img {
+      width: 50%;
     }
     .tag {
       display: inline-block;
@@ -141,7 +143,7 @@
       <article class="card">
         <div>
           <div class="thumb">
-            <span>🍽️ Visuel IA WAMEI à venir<br />Plateau de table</span>
+            <img src="images/plateau-table.jpg" alt="Plateau de table WAMEI" loading="lazy" />
           </div>
           <div style="margin-top:12px;">
             <span class="tag">🍽️ Table & Service</span>
@@ -163,8 +165,9 @@
       <!-- 2. Verre de table -->
       <article class="card alt">
         <div>
-          <div class="thumb">
-            <span>🥂 Visuel IA WAMEI à venir<br />Verre de table</span>
+          <div class="thumb dual">
+            <img src="images/Verre%20de%20table.png" alt="Verre de table WAMEI modèle 1" loading="lazy" />
+            <img src="images/Verre%20de%20table%281%29.png" alt="Verre de table WAMEI modèle 2" loading="lazy" />
           </div>
           <div style="margin-top:12px;">
             <span class="tag">🥂 Verres & Table</span>
@@ -187,7 +190,7 @@
       <article class="card">
         <div>
           <div class="thumb">
-            <span>☕ Visuel IA WAMEI à venir<br />Bouilloire électrique inox</span>
+            <img src="images/Bouilloire.png" alt="Bouilloire électrique en acier inoxydable WAMEI" loading="lazy" />
           </div>
           <div style="margin-top:12px;">
             <span class="tag">⚡ Cuisine & Électro</span>
@@ -210,7 +213,7 @@
       <article class="card alt">
         <div>
           <div class="thumb">
-            <span>🦟 Visuel IA WAMEI à venir<br />Raquette anti-moustiques rechargeable</span>
+            <img src="images/Raquettes%20moustiques.png" alt="Raquette électrique anti-moustiques rechargeable WAMEI" loading="lazy" />
           </div>
           <div style="margin-top:12px;">
             <span class="tag">🏡 Maison & Confort</span>
@@ -233,7 +236,7 @@
       <article class="card">
         <div>
           <div class="thumb">
-            <span>🥣 Visuel IA WAMEI à venir<br />Porcelaine & Céramique blanche</span>
+            <img src="images/Porcelaine%20c%C3%A9ramique.png" alt="Porcelaine et céramique blanche WAMEI" loading="lazy" />
           </div>
           <div style="margin-top:12px;">
             <span class="tag">🥣 Porcelaine & Céramique</span>
@@ -256,7 +259,7 @@
       <article class="card alt">
         <div>
           <div class="thumb">
-            <span>🌀 Visuel IA WAMEI à venir<br />Ventilateurs portables & de bureau</span>
+            <img src="images/Ventilateur.png" alt="Ventilateurs portables et de bureau WAMEI" loading="lazy" />
           </div>
           <div style="margin-top:12px;">
             <span class="tag">🌀 Fraîcheur & Bureau</span>
