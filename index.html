@@ -25,7 +25,6 @@
     html { scroll-behavior: smooth; }
     body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.5; }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -57,11 +56,9 @@
     .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 20px; }
     section { margin-bottom: 56px; }
 
-    /* Reveal animation */
     .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.6s ease, transform 0.6s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    /* Hero */
     .pill {
       display: inline-block;
       background: var(--green-soft);
@@ -95,7 +92,6 @@
     .dot-green { width: 10px; height: 10px; border-radius: 999px; background: var(--green); flex: 0 0 auto; }
     .dot-red { width: 10px; height: 10px; border-radius: 999px; background: var(--red); flex: 0 0 auto; }
 
-    /* Realistic smartphone mockup (iPhone / Galaxy proportions) */
     .showcase-card {
       background: var(--card);
       border: 1px solid #e5e7eb;
@@ -192,7 +188,6 @@
     .float-badge.fleet { border-color: var(--red-border); color: var(--red-dark); }
     .float-badge.fleet:hover { background: var(--red-soft); }
 
-    /* Cards grid */
     .section-tag {
       display: inline-block;
       background: #fff;
@@ -218,7 +213,6 @@
     .info-card h3 { margin: 0 0 8px; font-size: 1.1rem; }
     .info-card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
 
-    /* 2 Links block (Section 4) */
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 18px; }
     @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
     .link-card {
@@ -243,7 +237,6 @@
     }
     .btn-red:hover { background: var(--red-dark); }
 
-    /* Calculator & Contact */
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
@@ -275,7 +268,6 @@
     }
     .price-val { font-size: 1.7rem; font-weight: 800; color: #ef4444; }
 
-    /* Green banner */
     .green-banner {
       background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 100%);
       color: #fff;
@@ -313,7 +305,6 @@
   </header>
 
   <main class="wrap">
-    <!-- 1. Hero & accroche vendeuse -->
     <section class="reveal">
       <div class="pill">📍 Pointe-Noire · Service terrain WAMEI</div>
       <h1>Votre course livrée, votre marché fait, <span class="highlight">votre véhicule prêt à rouler</span> 🚀</h1>
@@ -332,7 +323,6 @@
         <li><span class="dot-red"></span> 🚗✨ Location des véhicules de service et de luxe disponibles à Pointe-Noire</li>
       </ul>
 
-      <!-- 2. Téléphone réaliste -->
       <div class="showcase-card">
         <div class="float-badge track">📲📍 Suivi de la course en direct sur WhatsApp</div>
         <div class="phone">
@@ -352,7 +342,6 @@
       </div>
     </section>
 
-    <!-- 3. WAMEI sur le terrain : 3 cartes -->
     <section id="services" class="reveal">
       <span class="section-tag">🌍 WAMEI sur le terrain</span>
       <h2>Ce que WAMEI vous apporte au quotidien</h2>
@@ -376,7 +365,6 @@
       </div>
     </section>
 
-    <!-- 4. Deux liens vers les autres pages (Produits partenaires & Véhicules) -->
     <section id="catalogue" class="reveal">
       <span class="section-tag">🔗 Accès direct WAMEI</span>
       <h2>Découvrez les produits partenaires et nos véhicules</h2>
@@ -403,7 +391,6 @@
       </div>
     </section>
 
-    <!-- Calculateur de commande -->
     <section id="commander" class="reveal">
       <span class="section-tag">🧮 Simulateur de commande</span>
       <h2>Estimez et commandez votre livreur</h2>
@@ -416,7 +403,7 @@
             </div>
             <div>
               <label for="clientPhone">Numéro WhatsApp *</label>
-              <input id="clientPhone" type="tel" required placeholder="Ex. +242 06 XXX XX XX" />
+              <input id="clientPhone" type="tel" required placeholder="Ex. +242 05 559 6533" />
             </div>
           </div>
 
@@ -573,16 +560,14 @@
       </div>
     </section>
 
-    <!-- Bandeau vert -->
     <section class="reveal">
       <div class="green-banner">
         <h2>Besoin d'un livreur, de faire votre marché ou de louer un véhicule ? 🚗🛒</h2>
-        <p>Écrivez directement à l'équipe WAMEI sur WhatsApp pour votre commande ou votre demande de location.</p>
+        <p>Écrivez directement à l'équipe WAMEI sur WhatsApp (05 559 6533) pour votre commande ou votre demande de location.</p>
         <a class="btn-white" href="#contact">💬 Contacter WAMEI sur WhatsApp</a>
       </div>
     </section>
 
-    <!-- Formulaire de contact vers WhatsApp -->
     <section id="contact" class="reveal">
       <span class="section-tag">💬 Contact direct</span>
       <h2>Écrivez-nous sur WhatsApp</h2>
@@ -597,7 +582,7 @@
             </div>
             <div>
               <label for="contactEmail">E-mail ou téléphone</label>
-              <input id="contactEmail" type="text" placeholder="exemple@email.com ou +242 06..." />
+              <input id="contactEmail" type="text" placeholder="exemple@email.com ou +242 05..." />
             </div>
           </div>
           <div class="group">
@@ -620,7 +605,7 @@
     <div class="footer-inner">
       <div>
         <strong style="color:#fff; font-size:1.05rem;">WAMEI ⚡</strong><br />
-        Livraison, marché & location de véhicules à Pointe-Noire
+        Livraison, marché & location de véhicules à Pointe-Noire · WhatsApp : 05 559 6533
       </div>
       <div>
         <a href="produits-partenaires.html" style="color:#d1d5db; text-decoration:none; margin-right:14px;">🛍️ Produits partenaires</a>
@@ -632,7 +617,7 @@
   </footer>
 
   <script>
-    const WHATSAPP_NUMBER = "242068373727";
+    const WHATSAPP_NUMBER = "242055596533";
     const SAME_ZONE_DELIVERY_PRICE = 1000;
 
     const observer = new IntersectionObserver((entries) => {
